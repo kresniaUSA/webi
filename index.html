@@ -140,6 +140,16 @@
   .impulsa p{color:#E9D5FF;font-size:14px;line-height:1.5}
   .note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
   .foot{text-align:center;color:#A79FC4;font-size:12px;padding:8px 0 20px}
+  select{width:100%;font-size:16px;padding:13px;border:2px solid #E4DEF5;border-radius:14px;outline:none;background:#fff}
+  select:focus{border-color:var(--webi)}
+  .yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ynbtn{border:2px solid var(--webi-soft);background:#fff;border-radius:14px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+  .ynbtn.sel{border-color:var(--webi);background:var(--webi-soft);color:var(--webi-dark)}
+  .slots{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+  .slot{border:2px solid #E4DEF5;background:#fff;border-radius:99px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer}
+  .slot.sel{border-color:var(--bp);background:var(--bp);color:#fff}
+  .bkdone{display:none;background:#DCFCE7;border:2px solid var(--ok);border-radius:16px;padding:16px;font-size:16px;line-height:1.55;margin-top:14px}
+  .bkdone b{color:#166534}
 </style>
 </head>
 <body>
@@ -155,9 +165,9 @@
   <img class="hero-logo" src="logo_webi.jpg" alt="WEBI">
   <h1 class="center">Hola, soy WEBI 👋</h1>
   <p class="slogan">Cuéntalo. WEBI lo arma.</p>
-  <p class="sub center">Cuéntame de tu negocio y yo armo tu página con tienda, lista para vender. Sin saber nada de tecnología.</p>
+  <p class="sub center">Cuéntame de tu negocio y yo armo tu página lista para vender. <b>Vende productos o da servicios — WEBI arma tu página</b>, con tienda, catálogo y citas. Sin saber nada de tecnología.</p>
   <button class="btn" onclick="go('s-business')">Empezar — es gratis verla</button>
-  <p class="note">Página + tienda + catálogo en una sola plática.<br>Hecho para negocios de Estados Unidos y México.</p>
+  <p class="note">Página + tienda + catálogo — y citas, si trabajas con citas — en una sola plática.<br>Hecho para negocios de Estados Unidos y México.</p>
 </section>
 
 <!-- 2 · TU NEGOCIO -->
@@ -177,6 +187,12 @@
   <input type="text" id="bizName" placeholder="Ej. Taquería La Catrina" oninput="syncName()">
   <label class="f">¿Qué vendes o qué servicio das?</label>
   <input type="text" id="bizSell" placeholder="Ej. Tacos, quesadillas y aguas frescas">
+  <label class="f">¿Trabajas con citas?</label>
+  <div class="yn">
+    <button type="button" class="ynbtn" id="bookYes" onclick="setBook(true)">📅 Sí, con citas</button>
+    <button type="button" class="ynbtn sel" id="bookNo" onclick="setBook(false)">No, solo vendo</button>
+  </div>
+  <p class="note" style="text-align:left;margin-top:8px">Si das servicios con horario — cortes, clases, consultas, reparaciones — tus clientes podrán apartar su cita solos desde tu página, sin llamarte.</p>
   <div style="height:16px"></div>
   <button class="btn" onclick="toLogo()">Seguir →</button>
 </section>
@@ -207,26 +223,35 @@
 <section class="screen" id="s-products">
   <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>
   <button class="back" onclick="go('s-logo')">← Atrás</button>
-  <h2>Tus productos, con tus fotos y tus precios 📸</h2>
-  <p class="sub">Sube la foto de cada producto, escribe su nombre y su precio. Tu catálogo se arma solo con lo que pongas aquí — son TUS productos, no ejemplos.</p>
+  <h2>Tus productos o servicios 📸</h2>
+  <p class="sub">Sube la foto de cada producto — o anota el servicio que das — con su nombre y su precio. Tu catálogo se arma solo con lo que pongas aquí: son TUS productos y TUS servicios, no ejemplos.</p>
   <div class="card">
-    <b>➕ Agregar un producto</b>
-    <label class="f" style="margin-top:10px">Foto del producto</label>
+    <b>➕ Agregar un producto o servicio</b>
+    <label class="f" style="margin-top:10px">¿Qué vas a agregar?</label>
+    <div class="yn">
+      <button type="button" class="ynbtn sel" id="kindProd" onclick="setProdKind('product')">📦 Un producto</button>
+      <button type="button" class="ynbtn" id="kindSvc" onclick="setProdKind('service')">🛠️ Un servicio</button>
+    </div>
+    <label class="f" id="photoLabel" style="margin-top:14px">Foto del producto</label>
     <label class="btn ghost small" style="text-align:center">📷 Subir la foto
       <input type="file" id="prodFile" accept="image/*" style="display:none" onchange="onProdPhoto(this)">
     </label>
     <div class="up-preview" id="prodPreview"><img id="prodImg" alt="Foto de tu producto"><p class="note">Así se verá en tu catálogo 👆</p></div>
-    <label class="f">Nombre del producto</label>
+    <label class="f" id="prodNameLabel">Nombre del producto</label>
     <input type="text" id="prodName" placeholder="Ej. Tacos al pastor (3)">
     <label class="f">Precio ($ dólares)</label>
     <input type="number" id="prodPrice" placeholder="Ej. 12.50" min="0" step="0.01" inputmode="decimal">
+    <div id="durWrap" style="display:none">
+      <label class="f">Duración <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
+      <input type="text" id="prodDur" placeholder="Ej. 45 min">
+    </div>
     <label class="f">Descripción corta <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
     <input type="text" id="prodDesc" placeholder="Ej. Con piña, cebolla y cilantro">
     <div style="height:14px"></div>
     <button class="btn small" id="addProdBtn" onclick="addProduct()">Agregar producto ✓</button>
   </div>
   <div id="myProdsWrap" style="display:none">
-    <b style="font-size:16px" id="myProdsTitle">Tus productos</b>
+    <b style="font-size:16px" id="myProdsTitle">Tus productos o servicios</b>
     <div style="height:8px"></div>
     <div id="myProds"></div>
     <p class="note">¿Tienes más? Sube otro con el formulario de arriba — agrega todos los que quieras.</p>
@@ -313,6 +338,11 @@
     <div class="stat"><div class="n">12</div><div class="l">Mensajes WhatsApp</div></div>
     <div class="stat"><div class="n">$486</div><div class="l">Ventas de hoy</div></div>
   </div>
+  <div id="apptsWrap" style="display:none">
+    <b style="font-size:16px">📅 Citas de hoy</b>
+    <div style="height:8px"></div>
+    <div id="appts"></div>
+  </div>
   <b style="font-size:16px">Pedidos recientes</b>
   <div style="height:8px"></div>
   <div id="orders"></div>
@@ -336,8 +366,9 @@
 </div>
 
 <script>
-const S = { trade:null, name:"", sell:"", logoType:null, logoSvg:-1, logoData:null, palette:0, carIdx:0, products:[] };
+const S = { trade:null, name:"", sell:"", logoType:null, logoSvg:-1, logoData:null, palette:0, carIdx:0, products:[], book:false, booking:null, bookTime:null };
 let prodPhoto = null;
+let prodKind = 'product';
 
 const CATALOGS = {
   restaurante:{ label:"Restaurante", icon:"🍽️", tagline:"Sabor casero, como en casa",
@@ -347,7 +378,7 @@ const CATALOGS = {
     items:[["👗","Vestido floral de temporada","$39.00"],["👚","Blusa bordada a mano","$28.00"],["👜","Bolsa de piel artesanal","$65.00"],["👕","Playera básica premium","$19.00"],["🧢","Gorra bordada","$16.00"],["👟","Tenis urbanos","$55.00"]],
     slides:[["🛍️","Nueva colección","Recién llegada, ven a verla"],["💃","Arma tu outfit","Combina y llévalo puesto"],["📦","Envíos a todo USA y México","Pregunta por WhatsApp"]]},
   servicios:{ label:"Servicios", icon:"🧰", tagline:"Trabajo garantizado y a tiempo",
-    items:[["🌿","Corte de pasto y limpieza","desde $60"],["✂️","Poda de árboles","desde $120"],["💧","Instalación de riego","desde $180"],["🧹","Limpieza profunda de patio","desde $90"],["🪴","Diseño de jardín","desde $250"],["🔧","Reparaciones menores","desde $75"]],
+    items:[["🌿","Corte de pasto y limpieza","desde $60","1–2 hrs"],["✂️","Poda de árboles","desde $120","2–3 hrs"],["💧","Instalación de riego","desde $180","medio día"],["🧹","Limpieza profunda de patio","desde $90","2 hrs"],["🪴","Diseño de jardín","desde $250","1 día"],["🔧","Reparaciones menores","desde $75","1 hr"]],
     slides:[["🌿","Tu jardín, impecable","Sin que muevas un dedo"],["📸","Antes y después","Mira nuestros trabajos"],["📲","Cotización gratis","Por WhatsApp, en minutos"]]},
   cafeteria:{ label:"Cafetería", icon:"☕", tagline:"Tu pausa favorita del día",
     items:[["☕","Capuchino clásico","$4.75"],["🧋","Latte de horchata frío","$5.50"],["🥐","Croissant de mantequilla","$3.75"],["🍰","Pastel de tres leches","$6.00"],["🫖","Chocolate caliente","$4.25"],["🥪","Sándwich de la casa","$8.50"]],
@@ -370,7 +401,7 @@ const MODULES = [
   ["Idioma extra (inglés)","Toda tu página y tu catálogo también en inglés.",7,140],
   ["WhatsApp Pro","Pedidos ordenados por WhatsApp, confirmaciones y recordatorios automáticos a tus clientes.",9,180],
   ["Pagos avanzados","Cobra con tarjeta en tu página, y en México también OXXO y SPEI.",9,180],
-  ["Reservas y citas","Agenda en línea: tus clientes reservan solos, sin llamadas.",7,140],
+  ["Reservas y citas","Tus clientes apartan su cita solos desde tu página, sin llamadas.",7,140],
   ["IMPULSA","Marketing automático: contenido, campañas y reactivación de clientes. Tu negocio, vendiendo solo.",29,580],
   ["Pulido Kresnia","El equipo Kresnia deja tu página chingona: diseño, textos y fotos a petición.",15,300]
 ];
@@ -387,6 +418,22 @@ function go(id){
 function pickTrade(el){
   document.querySelectorAll('.trade').forEach(t=>t.classList.remove('sel'));
   el.classList.add('sel'); S.trade = el.dataset.trade;
+  if(S.trade==='servicios') setBook(true);
+}
+function setBook(v){
+  S.book = v;
+  document.getElementById('bookYes').classList.toggle('sel', v);
+  document.getElementById('bookNo').classList.toggle('sel', !v);
+}
+function setProdKind(k){
+  prodKind = k;
+  document.getElementById('kindProd').classList.toggle('sel', k==='product');
+  document.getElementById('kindSvc').classList.toggle('sel', k==='service');
+  document.getElementById('prodNameLabel').textContent = k==='service' ? 'Nombre del servicio' : 'Nombre del producto';
+  document.getElementById('prodName').placeholder = k==='service' ? 'Ej. Corte de cabello y barba' : 'Ej. Tacos al pastor (3)';
+  document.getElementById('photoLabel').textContent = k==='service' ? 'Foto del servicio (opcional)' : 'Foto del producto';
+  document.getElementById('durWrap').style.display = k==='service' ? 'block' : 'none';
+  document.getElementById('addProdBtn').textContent = (S.products.length ? 'Agregar otro ' : 'Agregar ') + (k==='service' ? 'servicio ✓' : 'producto ✓');
 }
 function syncName(){ S.name = document.getElementById('bizName').value.trim(); }
 function bizName(){ return S.name || "Mi Negocio"; }
@@ -439,7 +486,7 @@ function toProducts(){
   renderMyProds(); go('s-products');
 }
 function toColorsFromProducts(){
-  if(!S.products.length){ if(!confirm("No agregaste productos con tus fotos. ¿Armo tu catálogo con ejemplos de tu giro? Los puedes cambiar después.")) return; }
+  if(!S.products.length){ if(!confirm("No agregaste productos ni servicios. ¿Armo tu catálogo con ejemplos de tu giro? Los puedes cambiar después.")) return; }
   renderPalettes(); go('s-colors');
 }
 function skipProducts(){ renderPalettes(); go('s-colors'); }
@@ -456,28 +503,30 @@ function addProduct(){
   const name = document.getElementById('prodName').value.trim();
   const price = document.getElementById('prodPrice').value;
   const desc = document.getElementById('prodDesc').value.trim();
-  if(!name){ alert("Escribe el nombre del producto ✍️"); return; }
-  if(price==="" || isNaN(parseFloat(price)) || parseFloat(price) < 0){ alert("Escribe el precio del producto 💲"); return; }
-  S.products.push({photo:prodPhoto, name:name, price:parseFloat(price), desc:desc});
+  const dur = prodKind==='service' ? document.getElementById('prodDur').value.trim() : "";
+  if(!name){ alert("Escribe el nombre ✍️"); return; }
+  if(price==="" || isNaN(parseFloat(price)) || parseFloat(price) < 0){ alert("Escribe el precio 💲"); return; }
+  S.products.push({photo:prodPhoto, name:name, price:parseFloat(price), desc:desc, kind:prodKind, dur:dur});
   prodPhoto = null;
   document.getElementById('prodFile').value = "";
   document.getElementById('prodPreview').style.display='none';
   document.getElementById('prodName').value = "";
   document.getElementById('prodPrice').value = "";
   document.getElementById('prodDesc').value = "";
+  document.getElementById('prodDur').value = "";
   renderMyProds();
 }
 function delProduct(i){ S.products.splice(i,1); renderMyProds(); }
 function renderMyProds(){
   const wrap = document.getElementById('myProdsWrap');
   const btn = document.getElementById('addProdBtn');
-  btn.textContent = S.products.length ? "Agregar otro producto ✓" : "Agregar producto ✓";
+  btn.textContent = (S.products.length ? "Agregar otro " : "Agregar ") + (prodKind==='service' ? "servicio ✓" : "producto ✓");
   if(!S.products.length){ wrap.style.display='none'; return; }
   wrap.style.display='block';
-  document.getElementById('myProdsTitle').textContent = "Tus productos (" + S.products.length + ")";
+  document.getElementById('myProdsTitle').textContent = "Tus productos o servicios (" + S.products.length + ")";
   document.getElementById('myProds').innerHTML = S.products.map((p,i)=>`
-    <div class="myprod">${p.photo ? `<img src="${p.photo}" alt="">` : `<span class="em">${cat().icon}</span>`}
-      <div><b>${esc(p.name)}</b><span class="pr">${fmtPrice(p.price)}</span>${p.desc ? `<br><span>${esc(p.desc)}</span>` : ""}</div>
+    <div class="myprod">${p.photo ? `<img src="${p.photo}" alt="">` : `<span class="em">${p.kind==='service' ? '🛠️' : cat().icon}</span>`}
+      <div><b>${esc(p.name)}</b><span class="pr">${fmtPrice(p.price)}</span>${p.dur ? `<br><span>⏱ ${esc(p.dur)}</span>` : ""}${p.desc ? `<br><span>${esc(p.desc)}</span>` : ""}</div>
       <button class="del" onclick="delProduct(${i})" title="Quitar">✕</button></div>`).join('');
 }
 function renderPalettes(){
@@ -516,8 +565,40 @@ function buildSite(){
   S.slideCount = slideData.length;
   const slides = slideData.map((s,i)=>`<div class="car-slide" style="background:linear-gradient(135deg,${p.p},${p.p2})"><div class="em">${s[0]}</div><b>${s[1]}</b><span>${s[2]}</span></div>`).join('');
   const items = own
-    ? S.products.map(pr=>`<div class="prod">${pr.photo ? `<img class="phimg" src="${pr.photo}" alt="">` : `<div class="ph" style="background:${p.ph}">${c.icon}</div>`}<div class="in"><b>${esc(pr.name)}</b>${pr.desc ? `<div class="ds">${esc(pr.desc)}</div>` : ""}<div class="pr">${fmtPrice(pr.price)}</div><a class="wa-btn" href="#" onclick="return false">💬 Pedir por WhatsApp</a></div></div>`).join('')
-    : c.items.map(it=>`<div class="prod"><div class="ph" style="background:${p.ph}">${it[0]}</div><div class="in"><b>${it[1]}</b><div class="pr">${it[2]}</div><a class="wa-btn" href="#" onclick="return false">💬 Pedir por WhatsApp</a></div></div>`).join('');
+    ? S.products.map(pr=>{ const wa = pr.kind==='service' ? '💬 Apartar por WhatsApp' : '💬 Pedir por WhatsApp';
+        return `<div class="prod">${pr.photo ? `<img class="phimg" src="${pr.photo}" alt="">` : `<div class="ph" style="background:${p.ph}">${pr.kind==='service' ? '🛠️' : c.icon}</div>`}<div class="in"><b>${esc(pr.name)}</b>${pr.desc ? `<div class="ds">${esc(pr.desc)}</div>` : ""}${pr.dur ? `<div class="ds">⏱ ${esc(pr.dur)}</div>` : ""}<div class="pr">${fmtPrice(pr.price)}</div><a class="wa-btn" href="#" onclick="return false">${wa}</a></div></div>`; }).join('')
+    : c.items.map(it=>`<div class="prod"><div class="ph" style="background:${p.ph}">${it[0]}</div><div class="in"><b>${it[1]}</b>${it[3] ? `<div class="ds">⏱ ${it[3]}</div>` : ""}<div class="pr">${it[2]}</div><a class="wa-btn" href="#" onclick="return false">${S.trade==='servicios' ? '💬 Apartar por WhatsApp' : '💬 Pedir por WhatsApp'}</a></div></div>`).join('');
+  // ---- Reserva de citas: si dijo Sí, o siempre que el giro es de servicios ----
+  const bookOn = S.book===true || S.trade==='servicios';
+  S.bookTime = null;
+  let bookingHTML = '';
+  if(bookOn){
+    const bkItems = own ? S.products.map(pr=>({name:pr.name, price:fmtPrice(pr.price)})) : c.items.map(it=>({name:it[1], price:it[2]}));
+    const bkOpts = bkItems.map(b=>`<option value="${esc(b.name)}">${esc(b.name)} — ${esc(b.price)}</option>`).join('');
+    const diasN = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const mesesN = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    let dayOpts = '';
+    for(let k=0;k<7;k++){ const dt = new Date(); dt.setDate(dt.getDate()+k);
+      const lbl = diasN[dt.getDay()] + ' ' + dt.getDate() + ' de ' + mesesN[dt.getMonth()];
+      dayOpts += `<option value="${lbl}">${k===0 ? 'Hoy · ' : ''}${lbl}</option>`; }
+    const slotHTML = ['9:00 a.m.','10:30 a.m.','12:00 p.m.','1:30 p.m.','3:00 p.m.','4:30 p.m.'].map(t=>`<button type="button" class="slot" onclick="pickSlot(this,'${t}')">${t}</button>`).join('');
+    bookingHTML = `
+    <div class="site-sec" id="bkSection" style="background:#F5F0FF">
+      <h4>📅 Reserva tu cita</h4>
+      <p>Elige tu servicio, el día y la hora. Sin llamadas — tu cita queda apartada al momento.</p>
+      <label class="f" style="margin-top:4px">¿Qué servicio quieres?</label>
+      <select id="bkService">${bkOpts}</select>
+      <label class="f">¿Qué día?</label>
+      <select id="bkDay">${dayOpts}</select>
+      <label class="f">¿A qué hora?</label>
+      <div class="slots" id="bkSlots">${slotHTML}</div>
+      <label class="f">Tu nombre</label>
+      <input type="text" id="bkName" placeholder="Ej. Carlos M.">
+      <div style="height:12px"></div>
+      <button class="btn" style="background:linear-gradient(120deg,var(--bp),var(--bp2));box-shadow:none" onclick="confirmBooking()">Confirmar cita ✓</button>
+      <div class="bkdone" id="bkDone"></div>
+    </div>`;
+  }
   document.getElementById('genSite').innerHTML = `
     <div class="site-hero">
       <div style="width:84px;height:84px;margin:0 auto;border-radius:22px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center">${logoHTML('')}</div>
@@ -535,9 +616,9 @@ function buildSite(){
       <h4>Nosotros</h4>
       <p>Somos <b>${bizName()}</b>. ${esc(sell.charAt(0).toUpperCase() + sell.slice(1))}. Te atendemos con gusto — pide por WhatsApp y te respondemos rápido.</p>
       <h4>Catálogo</h4>
-      <p>${own ? "Estos son TUS productos, con tus fotos y tus precios — así quedaron en tu página." : "Toca “Pedir por WhatsApp” en lo que te guste y tu pedido llega directo al negocio."}</p>
+      <p>${own ? "Estos son TUS productos y servicios, con tus fotos y tus precios — así quedaron en tu página." : "Toca “Pedir por WhatsApp” en lo que te guste y tu pedido llega directo al negocio."}</p>
       <div class="grid">${items}</div>
-    </div>
+    </div>${bookingHTML}
     <div class="site-sec" style="background:#FAF8FF">
       <h4>Horario y contacto</h4>
       <p>🕘 Lunes a sábado · 9:00 a.m. – 8:00 p.m.<br>📍 Tu ciudad · Pregunta por entregas a domicilio</p>
@@ -545,6 +626,22 @@ function buildSite(){
     </div>
     <div class="site-foot">${bizName()} · Hecha con WEBI by Kresnia</div>`;
   S.carIdx = 0;
+}
+function pickSlot(el, t){
+  S.bookTime = t;
+  document.querySelectorAll('#bkSlots .slot').forEach(s=> s.classList.toggle('sel', s===el));
+}
+function confirmBooking(){
+  const svc = document.getElementById('bkService').value;
+  const day = document.getElementById('bkDay').value;
+  const name = document.getElementById('bkName').value.trim();
+  if(!S.bookTime){ alert("Elige la hora de tu cita ⏰"); return; }
+  if(!name){ alert("Escribe tu nombre ✍️"); return; }
+  S.booking = {service:svc, day:day, time:S.bookTime, name:name};
+  const d = document.getElementById('bkDone');
+  d.style.display = 'block';
+  d.innerHTML = `🎉 <b>¡Cita apartada!</b><br>Te esperamos el <b>${esc(day)}</b> a las <b>${esc(S.bookTime)}</b> para <b>${esc(svc)}</b>, ${esc(name)}. Te confirmamos por WhatsApp.`;
+  d.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function carMove(d){
   const n = S.slideCount || cat().slides.length;
@@ -577,6 +674,21 @@ function buildPanel(){
   }
   document.getElementById('orders').innerHTML = picks.map((it,i)=>`
     <div class="order"><span class="em">${it.em}</span><div><b>${esc(it.name)}</b><span>${it.price} · Pedido por WhatsApp · hace ${[4,18,35][i]} min</span></div><span class="st ${i===0?'new':''}">${i===0?'Nuevo':(i===1?'En preparación':'Listo')}</span></div>`).join('');
+  // ---- Citas de hoy (si trabaja con citas, o su giro es de servicios) ----
+  const awrap = document.getElementById('apptsWrap');
+  const bookOn = S.book===true || S.trade==='servicios';
+  if(bookOn || S.booking){
+    awrap.style.display = 'block';
+    const svcNames = S.products.length ? S.products.map(pr=>pr.name) : c.items.map(it=>it[1]);
+    const rows = [];
+    if(S.booking) rows.push({name:S.booking.service, meta:S.booking.day + ' · ' + S.booking.time + ' · ' + S.booking.name, st:'Nueva', cls:'new'});
+    rows.push({name:svcNames[0] || 'Servicio', meta:'Hoy · 11:00 a.m. · María G.', st:'Confirmada', cls:''});
+    if(svcNames.length > 1) rows.push({name:svcNames[1], meta:'Hoy · 1:30 p.m. · Juan P.', st:'Confirmada', cls:''});
+    document.getElementById('appts').innerHTML = rows.map(r=>`
+    <div class="order"><span class="em">📅</span><div><b>${esc(r.name)}</b><span>${esc(r.meta)}</span></div><span class="st ${r.cls}">${r.st}</span></div>`).join('');
+  } else {
+    awrap.style.display = 'none';
+  }
 }
 function restart(){
   S.trade=null; S.name=""; S.sell=""; S.logoType=null; S.logoSvg=-1; S.logoData=null;
@@ -584,7 +696,9 @@ function restart(){
   document.querySelectorAll('.trade').forEach(t=>t.classList.remove('sel'));
   document.getElementById('upPreview').style.display='none';
   S.products=[]; prodPhoto=null;
-  ['prodName','prodPrice','prodDesc','prodFile'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
+  S.book=false; S.booking=null; S.bookTime=null; setBook(false);
+  prodKind='product'; setProdKind('product');
+  ['prodName','prodPrice','prodDesc','prodFile','prodDur'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
   document.getElementById('prodPreview').style.display='none';
   renderMyProds();
   go('s-welcome');
