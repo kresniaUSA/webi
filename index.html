@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WEBI by Kresnia — Prototipo</title>
+<title>WEBI by Kresnia — Prototype</title>
 <style>
   :root{
     --webi:#7C3AED; --webi-dark:#4C1D95; --webi-soft:#EDE9FE; --webi-pink:#C084FC;
@@ -19,6 +19,9 @@
   .topbar b{font-size:17px;letter-spacing:.5px}
   .topbar span{font-size:12px;opacity:.85}
   .topbar .demo{margin-left:auto;font-size:11px;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px}
+  .langpill{position:fixed;right:14px;bottom:14px;z-index:99;display:flex;background:#fff;border:2px solid var(--webi-soft);border-radius:99px;overflow:hidden;box-shadow:0 8px 24px rgba(76,29,149,.28)}
+  .langpill button{border:none;background:#fff;color:var(--webi-dark);font-weight:800;font-size:14px;padding:9px 16px;cursor:pointer;font-family:inherit}
+  .langpill button.on{background:var(--webi);color:#fff}
   .wrap{max-width:430px;margin:0 auto;padding:18px 16px 40px}
   @media(min-width:760px){.wrap{max-width:520px}}
   .screen{display:none;animation:fade .35s ease}
@@ -156,221 +159,381 @@
 <div class="topbar">
   <img src="logo_webi.jpg" alt="WEBI">
   <div><b>WEBI</b> <span>by Kresnia</span></div>
-  <div class="demo">PROTOTIPO</div>
+  <div class="demo" data-i="prototype">PROTOTYPE</div>
 </div>
+<div class="langpill" id="langPill"><button type="button" id="lpEn" class="on" onclick="setLang('en')">EN</button><button type="button" id="lpEs" onclick="setLang('es')">ES</button></div>
 <div class="wrap">
 
-<!-- 1 · BIENVENIDA -->
+<!-- 1 · WELCOME -->
 <section class="screen active" id="s-welcome">
   <img class="hero-logo" src="logo_webi.jpg" alt="WEBI">
-  <h1 class="center">Hola, soy WEBI 👋</h1>
-  <p class="slogan">Cuéntalo. WEBI lo arma.</p>
-  <p class="sub center">Cuéntame de tu negocio y yo armo tu página lista para vender. <b>Vende productos o da servicios — WEBI arma tu página</b>, con tienda, catálogo y citas. Sin saber nada de tecnología.</p>
-  <button class="btn" onclick="go('s-business')">Empezar — es gratis verla</button>
-  <p class="note">Página + tienda + catálogo — y citas, si trabajas con citas — en una sola plática.<br>Hecho para negocios de Estados Unidos y México.</p>
+  <h1 class="center" data-i="greet">Hi, I'm WEBI 👋</h1>
+  <p class="slogan" data-i="slogan">You tell it. WEBI builds it.</p>
+  <p class="sub center" data-ih="welcomeSub">Tell me about your business and I'll build your page, ready to sell. <b>Sell products or offer services — WEBI builds your page</b>, with a store, catalog and appointments. No tech skills needed.</p>
+  <button class="btn" data-i="startBtn" onclick="go('s-business')">Start — it's free to look</button>
+  <p class="note" data-ih="welcomeNote">Page + store + catalog — and appointments, if you work by appointment — all in one chat.<br>Made for businesses in the United States and Mexico.</p>
 </section>
 
-<!-- 2 · TU NEGOCIO -->
+<!-- 2 · YOUR BUSINESS -->
 <section class="screen" id="s-business">
   <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  <button class="back" onclick="go('s-welcome')">← Atrás</button>
-  <h2>Cuéntame de tu negocio</h2>
-  <p class="sub">Primero: ¿qué tipo de negocio tienes?</p>
+  <button class="back" data-i="back" onclick="go('s-welcome')">← Back</button>
+  <h2 data-i="bizTitle">Tell me about your business</h2>
+  <p class="sub" data-i="bizSub">First: what kind of business do you have?</p>
   <div class="trade-grid">
-    <div class="trade" data-trade="restaurante" onclick="pickTrade(this)"><span class="ic">🍽️</span>Restaurante</div>
-    <div class="trade" data-trade="tienda" onclick="pickTrade(this)"><span class="ic">🛍️</span>Tienda / Boutique</div>
-    <div class="trade" data-trade="servicios" onclick="pickTrade(this)"><span class="ic">🧰</span>Servicios</div>
-    <div class="trade" data-trade="cafeteria" onclick="pickTrade(this)"><span class="ic">☕</span>Cafetería</div>
-    <div class="trade" data-trade="otro" onclick="pickTrade(this)" style="grid-column:1/-1"><span class="ic">✨</span>Otro negocio</div>
+    <div class="trade" data-trade="restaurante" onclick="pickTrade(this)"><span class="ic">🍽️</span><span data-i="trade_restaurante">Restaurant</span></div>
+    <div class="trade" data-trade="tienda" onclick="pickTrade(this)"><span class="ic">🛍️</span><span data-i="trade_tienda">Store / Boutique</span></div>
+    <div class="trade" data-trade="servicios" onclick="pickTrade(this)"><span class="ic">🧰</span><span data-i="trade_servicios">Services</span></div>
+    <div class="trade" data-trade="cafeteria" onclick="pickTrade(this)"><span class="ic">☕</span><span data-i="trade_cafeteria">Coffee shop</span></div>
+    <div class="trade" data-trade="otro" onclick="pickTrade(this)" style="grid-column:1/-1"><span class="ic">✨</span><span data-i="trade_otro">Other business</span></div>
   </div>
-  <label class="f">¿Cómo se llama tu negocio?</label>
-  <input type="text" id="bizName" placeholder="Ej. Taquería La Catrina" oninput="syncName()">
-  <label class="f">¿Qué vendes o qué servicio das?</label>
-  <input type="text" id="bizSell" placeholder="Ej. Tacos, quesadillas y aguas frescas">
-  <label class="f">¿Trabajas con citas?</label>
+  <label class="f" data-i="bizNameLabel">What's your business called?</label>
+  <input type="text" id="bizName" data-ip="bizNamePh" placeholder="E.g. Taqueria La Catrina" oninput="syncName()">
+  <label class="f" data-i="bizSellLabel">What do you sell, or what service do you offer?</label>
+  <input type="text" id="bizSell" data-ip="bizSellPh" placeholder="E.g. Tacos, quesadillas and fresh drinks">
+  <label class="f" data-i="bookQ">Do you work by appointment?</label>
   <div class="yn">
-    <button type="button" class="ynbtn" id="bookYes" onclick="setBook(true)">📅 Sí, con citas</button>
-    <button type="button" class="ynbtn sel" id="bookNo" onclick="setBook(false)">No, solo vendo</button>
+    <button type="button" class="ynbtn" id="bookYes" data-i="bookYes" onclick="setBook(true)">📅 Yes, by appointment</button>
+    <button type="button" class="ynbtn sel" id="bookNo" data-i="bookNo" onclick="setBook(false)">No, I just sell</button>
   </div>
-  <p class="note" style="text-align:left;margin-top:8px">Si das servicios con horario — cortes, clases, consultas, reparaciones — tus clientes podrán apartar su cita solos desde tu página, sin llamarte.</p>
+  <p class="note" style="text-align:left;margin-top:8px" data-i="bookNote">If you offer services on a schedule — haircuts, classes, consultations, repairs — your customers can book their own appointment right from your page, no phone calls.</p>
   <div style="height:16px"></div>
-  <button class="btn" onclick="toLogo()">Seguir →</button>
+  <button class="btn" data-i="next" onclick="toLogo()">Continue →</button>
 </section>
 
 <!-- 3 · LOGO -->
 <section class="screen" id="s-logo">
   <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
-  <button class="back" onclick="go('s-business')">← Atrás</button>
-  <h2>¿Ya tienes logotipo?</h2>
-  <p class="sub">Si tienes uno, súbelo. Si no, te hago uno ahorita mismo, sin costo extra.</p>
+  <button class="back" data-i="back" onclick="go('s-business')">← Back</button>
+  <h2 data-i="logoTitle">Do you already have a logo?</h2>
+  <p class="sub" data-i="logoSub">If you have one, upload it. If not, I'll make you one right now, at no extra cost.</p>
   <div class="card">
-    <b>📤 Ya tengo logo</b>
-    <p class="sub" style="margin:6px 0 12px">Toca y elige la imagen de tu logo.</p>
-    <label class="btn ghost small" style="text-align:center">Subir mi logo
+    <b data-i="logoHave">📤 I already have a logo</b>
+    <p class="sub" style="margin:6px 0 12px" data-i="logoHaveSub">Tap and choose your logo image.</p>
+    <label class="btn ghost small" style="text-align:center"><span data-i="logoUpload">Upload my logo</span>
       <input type="file" id="logoFile" accept="image/*" style="display:none" onchange="onUpload(this)">
     </label>
-    <div class="up-preview" id="upPreview"><img id="upImg" alt="Tu logo"><p class="note">¡Perfecto! Este será tu logo.</p></div>
+    <div class="up-preview" id="upPreview"><img id="upImg" alt="Your logo"><p class="note" data-i="logoUpOk">Perfect! This will be your logo.</p></div>
   </div>
   <div class="card">
-    <b>🎨 No tengo, hazme uno</b>
-    <p class="sub" style="margin:6px 0 4px">Te hice 3 opciones con el nombre de tu negocio. Elige la que más te guste:</p>
+    <b data-i="logoMake">🎨 I don't have one — make me one</b>
+    <p class="sub" style="margin:6px 0 4px" data-i="logoMakeSub">I made you 3 options with your business name. Pick the one you like best:</p>
     <div class="logo-opts" id="logoOpts"></div>
   </div>
-  <button class="btn" onclick="toProducts()">Seguir →</button>
+  <button class="btn" data-i="next" onclick="toProducts()">Continue →</button>
 </section>
 
-<!-- 4 · TUS PRODUCTOS -->
+<!-- 4 · YOUR PRODUCTS -->
 <section class="screen" id="s-products">
   <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>
-  <button class="back" onclick="go('s-logo')">← Atrás</button>
-  <h2>Tus productos o servicios 📸</h2>
-  <p class="sub">Sube la foto de cada producto — o anota el servicio que das — con su nombre y su precio. Tu catálogo se arma solo con lo que pongas aquí: son TUS productos y TUS servicios, no ejemplos.</p>
+  <button class="back" data-i="back" onclick="go('s-logo')">← Back</button>
+  <h2 data-i="prodTitle">Your products or services 📸</h2>
+  <p class="sub" data-i="prodSub">Upload a photo of each product — or list the service you offer — with its name and price. Your catalog builds itself from what you put here: these are YOUR products and YOUR services, not samples.</p>
   <div class="card">
-    <b>➕ Agregar un producto o servicio</b>
-    <label class="f" style="margin-top:10px">¿Qué vas a agregar?</label>
+    <b data-i="prodAddTitle">➕ Add a product or service</b>
+    <label class="f" style="margin-top:10px" data-i="prodKindQ">What are you adding?</label>
     <div class="yn">
-      <button type="button" class="ynbtn sel" id="kindProd" onclick="setProdKind('product')">📦 Un producto</button>
-      <button type="button" class="ynbtn" id="kindSvc" onclick="setProdKind('service')">🛠️ Un servicio</button>
+      <button type="button" class="ynbtn sel" id="kindProd" data-i="kindProduct" onclick="setProdKind('product')">📦 A product</button>
+      <button type="button" class="ynbtn" id="kindSvc" data-i="kindService" onclick="setProdKind('service')">🛠️ A service</button>
     </div>
-    <label class="f" id="photoLabel" style="margin-top:14px">Foto del producto</label>
-    <label class="btn ghost small" style="text-align:center">📷 Subir la foto
+    <label class="f" id="photoLabel" style="margin-top:14px">Product photo</label>
+    <label class="btn ghost small" style="text-align:center"><span data-i="prodUploadPhoto">📷 Upload the photo</span>
       <input type="file" id="prodFile" accept="image/*" style="display:none" onchange="onProdPhoto(this)">
     </label>
-    <div class="up-preview" id="prodPreview"><img id="prodImg" alt="Foto de tu producto"><p class="note">Así se verá en tu catálogo 👆</p></div>
-    <label class="f" id="prodNameLabel">Nombre del producto</label>
-    <input type="text" id="prodName" placeholder="Ej. Tacos al pastor (3)">
-    <label class="f">Precio ($ dólares)</label>
-    <input type="number" id="prodPrice" placeholder="Ej. 12.50" min="0" step="0.01" inputmode="decimal">
+    <div class="up-preview" id="prodPreview"><img id="prodImg" alt="Your product photo"><p class="note" data-i="prodPhotoOk">This is how it will look in your catalog 👆</p></div>
+    <label class="f" id="prodNameLabel">Product name</label>
+    <input type="text" id="prodName" placeholder="E.g. Pastor tacos (3)">
+    <label class="f" data-i="priceLabel">Price (US $)</label>
+    <input type="number" id="prodPrice" data-ip="pricePh" placeholder="E.g. 12.50" min="0" step="0.01" inputmode="decimal">
     <div id="durWrap" style="display:none">
-      <label class="f">Duración <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
-      <input type="text" id="prodDur" placeholder="Ej. 45 min">
+      <label class="f" data-ih="durLabel">Duration <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+      <input type="text" id="prodDur" data-ip="durPh" placeholder="E.g. 45 min">
     </div>
-    <label class="f">Descripción corta <span style="color:var(--muted);font-weight:400">(opcional)</span></label>
-    <input type="text" id="prodDesc" placeholder="Ej. Con piña, cebolla y cilantro">
+    <label class="f" data-ih="descLabel">Short description <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+    <input type="text" id="prodDesc" data-ip="descPh" placeholder="E.g. With pineapple, onion and cilantro">
     <div style="height:14px"></div>
-    <button class="btn small" id="addProdBtn" onclick="addProduct()">Agregar producto ✓</button>
+    <button class="btn small" id="addProdBtn" onclick="addProduct()">Add product ✓</button>
   </div>
   <div id="myProdsWrap" style="display:none">
-    <b style="font-size:16px" id="myProdsTitle">Tus productos o servicios</b>
+    <b style="font-size:16px" id="myProdsTitle">Your products or services</b>
     <div style="height:8px"></div>
     <div id="myProds"></div>
-    <p class="note">¿Tienes más? Sube otro con el formulario de arriba — agrega todos los que quieras.</p>
+    <p class="note" data-i="prodMoreNote">Have more? Add another one with the form above — add as many as you want.</p>
   </div>
-  <button class="btn" onclick="toColorsFromProducts()">Seguir →</button>
+  <button class="btn" data-i="next" onclick="toColorsFromProducts()">Continue →</button>
   <div style="height:10px"></div>
-  <button class="btn ghost" onclick="skipProducts()">No tengo fotos a la mano — arma mi catálogo con ejemplos de mi giro</button>
+  <button class="btn ghost" data-i="prodSkip" onclick="skipProducts()">I don't have photos handy — build my catalog with samples for my kind of business</button>
 </section>
 
-<!-- 5 · COLORES -->
+<!-- 5 · COLORS -->
 <section class="screen" id="s-colors">
   <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div>
-  <button class="back" onclick="go('s-products')">← Atrás</button>
-  <h2>¿Qué colores te gustan?</h2>
-  <p class="sub">Paletas ya probadas para tu giro. Elige una y mira cómo se ve tu página:</p>
+  <button class="back" data-i="back" onclick="go('s-products')">← Back</button>
+  <h2 data-i="colorsTitle">What colors do you like?</h2>
+  <p class="sub" data-i="colorsSub">Palettes already proven for your kind of business. Pick one and see how your page looks:</p>
   <div class="palettes" id="palettes"></div>
   <div style="height:16px"></div>
   <div class="card" style="padding:0;overflow:hidden">
     <div class="site-hero" id="palPreview" style="border-radius:0">
-      <h3 id="palPrevName" style="margin-top:0">Tu Negocio</h3>
-      <p>Así se vería la portada de tu página</p>
+      <h3 id="palPrevName" style="margin-top:0">Your Business</h3>
+      <p data-i="palPrevText">This is how your page's cover would look</p>
     </div>
   </div>
-  <button class="btn" onclick="toBuilding()">✨ Armar mi página</button>
+  <button class="btn" data-i="buildBtn" onclick="toBuilding()">✨ Build my page</button>
 </section>
 
-<!-- 5 · ARMANDO -->
+<!-- 5 · BUILDING -->
 <section class="screen" id="s-building">
   <img class="hero-logo" src="logo_webi.jpg" alt="WEBI" style="width:110px;height:110px">
-  <h2 class="center">Armando tu página…</h2>
-  <p class="sub center">Esto es lo que Wix te haría hacer a mano. WEBI lo hace solo.</p>
+  <h2 class="center" data-i="buildingTitle">Building your page…</h2>
+  <p class="sub center" data-i="buildingSub">This is what Wix would make you do by hand. WEBI does it for you.</p>
   <div class="bar"><i id="buildBar"></i></div>
   <div class="build-steps" id="buildSteps">
-    <div data-step><span class="ck">•</span> Poniendo tu logo y tus colores</div>
-    <div data-step><span class="ck">•</span> Armado el carrusel de portada</div>
-    <div data-step><span class="ck">•</span> Cargando tu catálogo con precios</div>
-    <div data-step><span class="ck">•</span> Conectando tu botón de WhatsApp</div>
-    <div data-step><span class="ck">•</span> Escribiendo tu presentación</div>
-    <div data-step><span class="ck">•</span> Publicando tu dirección web</div>
+    <div data-step><span class="ck">•</span> <span data-i="bstep1">Adding your logo and your colors</span></div>
+    <div data-step><span class="ck">•</span> <span data-i="bstep2">Building the cover carousel</span></div>
+    <div data-step><span class="ck">•</span> <span data-i="bstep3">Loading your catalog with prices</span></div>
+    <div data-step><span class="ck">•</span> <span data-i="bstep4">Connecting your WhatsApp button</span></div>
+    <div data-step><span class="ck">•</span> <span data-i="bstep5">Writing your intro</span></div>
+    <div data-step><span class="ck">•</span> <span data-i="bstep6">Publishing your web address</span></div>
   </div>
 </section>
 
-<!-- 6 · TU PÁGINA -->
+<!-- 6 · YOUR PAGE -->
 <section class="screen" id="s-site">
   <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div>
-  <h2 class="center">🎉 ¡Tu página está viva!</h2>
-  <p class="sub center">Así la ven tus clientes. Revísala:</p>
+  <h2 class="center" data-i="siteTitle">🎉 Your page is live!</h2>
+  <p class="sub center" data-i="siteSub">This is how your customers see it. Take a look:</p>
   <div class="site" id="genSite"></div>
-  <button class="btn" onclick="go('s-modules')">Me encanta — seguir →</button>
+  <button class="btn" data-i="siteNext" onclick="go('s-modules')">I love it — continue →</button>
   <div style="height:10px"></div>
-  <button class="btn ghost" onclick="go('s-colors')">Cambiar algo (colores)</button>
-  <p class="note">¿Quieres que un humano la deje todavía mejor?<br>El equipo Kresnia te ayuda con el módulo <b>Pulido Kresnia</b> (siguiente pantalla).</p>
+  <button class="btn ghost" data-i="siteChange" onclick="go('s-colors')">Change something (colors)</button>
+  <p class="note" data-ih="siteNote">Want a human to make it even better?<br>The Kresnia team can help with the <b>Kresnia Polish</b> module (next screen).</p>
 </section>
 
-<!-- 7 · DIRECCIÓN + MÓDULOS -->
+<!-- 7 · ADDRESS + MODULES -->
 <section class="screen" id="s-modules">
-  <button class="back" onclick="go('s-site')">← Atrás</button>
-  <h2>Tu dirección y tus funciones</h2>
-  <p class="sub">Tu página ya vive aquí, incluida en tu plan base:</p>
+  <button class="back" data-i="back" onclick="go('s-site')">← Back</button>
+  <h2 data-i="modTitle">Your address and your features</h2>
+  <p class="sub" data-i="modSub">Your page already lives here, included in your base plan:</p>
   <div class="addr-box">
-    <div style="font-size:13px;color:var(--muted)">TU DIRECCIÓN GRATIS</div>
-    <div class="a" id="addrBox">tunegocio.holawebi.com</div>
-    <div style="font-size:13px;color:var(--muted);margin-top:4px">Compártela por WhatsApp y pégala en tu local con tu código QR.</div>
+    <div style="font-size:13px;color:var(--muted)" data-i="addrFreeLabel">YOUR FREE ADDRESS</div>
+    <div class="a" id="addrBox">yourbusiness.holawebi.com</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:4px" data-i="addrNote">Share it on WhatsApp and post it at your shop with your QR code.</div>
   </div>
-  <div class="base-row"><span>Plan base “Mi página WEBI”</span><span>$19 USD <small style="color:var(--muted)">/ $380 MXN</small></span></div>
-  <p class="sub" style="margin-bottom:10px">Agrega solo lo que necesites. Cada función suma a tu mensualidad — tú decides:</p>
+  <div class="base-row"><span data-i="baseName">Base plan "My WEBI page"</span><span>$19 USD <small style="color:var(--muted)">/ $380 MXN</small></span></div>
+  <p class="sub" style="margin-bottom:10px" data-i="modIntro">Add only what you need. Each feature adds to your monthly plan — you decide:</p>
   <div id="modList"></div>
   <div class="total">
-    <div><small>TU TOTAL AL MES</small></div>
+    <div><small data-i="totalPerMonth">YOUR MONTHLY TOTAL</small></div>
     <div class="big" id="totalUsd">$19 USD</div>
     <div id="totalMxn">≈ $380 MXN</div>
-    <small>Precios propuestos del prototipo · hosting incluido · sin sorpresas</small>
+    <small data-i="totalNote">Proposed prototype prices · hosting included · no surprises</small>
   </div>
-  <button class="btn" onclick="go('s-panel')">Ver mi panel →</button>
+  <button class="btn" data-i="modNext" onclick="go('s-panel')">See my panel →</button>
 </section>
 
 <!-- 8 · PANEL -->
 <section class="screen" id="s-panel">
-  <button class="back" onclick="go('s-modules')">← Atrás</button>
-  <h2 id="panelTitle">Tu panel</h2>
-  <p class="sub">Así de simple es manejar tu negocio. Todo se actualiza solo en tu página.</p>
+  <button class="back" data-i="back" onclick="go('s-modules')">← Back</button>
+  <h2 id="panelTitle">Your panel</h2>
+  <p class="sub" data-i="panelSub">Running your business is this simple. Everything updates on your page automatically.</p>
   <div class="stats">
-    <div class="stat"><div class="n">3</div><div class="l">Pedidos hoy</div></div>
-    <div class="stat"><div class="n">12</div><div class="l">Mensajes WhatsApp</div></div>
-    <div class="stat"><div class="n">$486</div><div class="l">Ventas de hoy</div></div>
+    <div class="stat"><div class="n">3</div><div class="l" data-i="statOrders">Orders today</div></div>
+    <div class="stat"><div class="n">12</div><div class="l" data-i="statMsgs">WhatsApp messages</div></div>
+    <div class="stat"><div class="n">$486</div><div class="l" data-i="statSales">Today's sales</div></div>
   </div>
   <div id="apptsWrap" style="display:none">
-    <b style="font-size:16px">📅 Citas de hoy</b>
+    <b style="font-size:16px" data-i="apptsTitle">📅 Today's appointments</b>
     <div style="height:8px"></div>
     <div id="appts"></div>
   </div>
-  <b style="font-size:16px">Pedidos recientes</b>
+  <b style="font-size:16px" data-i="ordersTitle">Recent orders</b>
   <div style="height:8px"></div>
   <div id="orders"></div>
-  <b style="font-size:16px">Mensajes recientes</b>
+  <b style="font-size:16px" data-i="msgsTitle">Recent messages</b>
   <div style="height:8px"></div>
-  <div class="order"><span class="em">💬</span><div><b>“¿A qué hora cierran hoy?”</b><span>WhatsApp · hace 5 min</span></div><span class="st new">Nuevo</span></div>
-  <div class="order"><span class="em">💬</span><div><b>“Quiero pedir para el sábado”</b><span>WhatsApp · hace 22 min</span></div><span class="st new">Nuevo</span></div>
+  <div class="order"><span class="em">💬</span><div><b data-i="msg1Q">"What time do you close today?"</b><span data-i="msg1Meta">WhatsApp · 5 min ago</span></div><span class="st new" data-i="stNew">New</span></div>
+  <div class="order"><span class="em">💬</span><div><b data-i="msg2Q">"I'd like to order for Saturday"</b><span data-i="msg2Meta">WhatsApp · 22 min ago</span></div><span class="st new" data-i="stNew">New</span></div>
   <div class="impulsa">
-    <b>🚀 IMPULSA by Kresnia</b>
-    <p>Tu negocio, vendiendo solo: contenido para tus redes, campañas y reactivación de clientes, automáticos dentro de tu panel.</p>
-    <button class="btn small" style="background:#A855F7;box-shadow:none" onclick="go('s-modules')">Actívalo en Módulos</button>
+    <b data-i="impulsaTitle">🚀 IMPULSA by Kresnia</b>
+    <p data-i="impulsaText">Your business, selling on its own: content for your social media, campaigns and customer reactivation, automatic inside your panel.</p>
+    <button class="btn small" style="background:#A855F7;box-shadow:none" data-i="impulsaBtn" onclick="go('s-modules')">Turn it on in Modules</button>
   </div>
   <div style="height:14px"></div>
-  <button class="btn ghost" onclick="go('s-site')">Ver mi página como cliente</button>
+  <button class="btn ghost" data-i="panelViewSite" onclick="go('s-site')">View my page as a customer</button>
   <div style="height:10px"></div>
-  <button class="btn ghost" onclick="restart()">↺ Probar con otro negocio</button>
-  <p class="note">Prototipo WEBI by Kresnia — datos de ejemplo, sin pagos reales.</p>
+  <button class="btn ghost" data-i="panelRestart" onclick="restart()">↺ Try with another business</button>
+  <p class="note" data-i="panelNote">WEBI by Kresnia prototype — sample data, no real payments.</p>
 </section>
 
-<div class="foot">WEBI by Kresnia · “Cuéntalo. WEBI lo arma.” · Prototipo Fase 1</div>
+<div class="foot" data-ih="footLine">WEBI by Kresnia · "You tell it. WEBI builds it." · Phase 1 Prototype</div>
 </div>
 
 <script>
-const S = { trade:null, name:"", sell:"", logoType:null, logoSvg:-1, logoData:null, palette:0, carIdx:0, products:[], book:false, booking:null, bookTime:null };
+const S = { lang:'en', trade:null, name:"", sell:"", logoType:null, logoSvg:-1, logoData:null, palette:0, carIdx:0, products:[], book:false, booking:null, bookTime:null };
 let prodPhoto = null;
 let prodKind = 'product';
 
+const I18N = {
+en:{
+  docTitle:"WEBI by Kresnia — Prototype", prototype:"PROTOTYPE",
+  greet:"Hi, I'm WEBI 👋", slogan:"You tell it. WEBI builds it.",
+  welcomeSub:`Tell me about your business and I'll build your page, ready to sell. <b>Sell products or offer services — WEBI builds your page</b>, with a store, catalog and appointments. No tech skills needed.`,
+  startBtn:"Start — it's free to look",
+  welcomeNote:`Page + store + catalog — and appointments, if you work by appointment — all in one chat.<br>Made for businesses in the United States and Mexico.`,
+  back:"← Back",
+  bizTitle:"Tell me about your business", bizSub:"First: what kind of business do you have?",
+  trade_restaurante:"Restaurant", trade_tienda:"Store / Boutique", trade_servicios:"Services", trade_cafeteria:"Coffee shop", trade_otro:"Other business",
+  bizNameLabel:"What's your business called?", bizNamePh:"E.g. Taqueria La Catrina",
+  bizSellLabel:"What do you sell, or what service do you offer?", bizSellPh:"E.g. Tacos, quesadillas and fresh drinks",
+  bookQ:"Do you work by appointment?", bookYes:"📅 Yes, by appointment", bookNo:"No, I just sell",
+  bookNote:"If you offer services on a schedule — haircuts, classes, consultations, repairs — your customers can book their own appointment right from your page, no phone calls.",
+  next:"Continue →",
+  logoTitle:"Do you already have a logo?", logoSub:"If you have one, upload it. If not, I'll make you one right now, at no extra cost.",
+  logoHave:"📤 I already have a logo", logoHaveSub:"Tap and choose your logo image.", logoUpload:"Upload my logo", logoUpOk:"Perfect! This will be your logo.",
+  logoMake:"🎨 I don't have one — make me one", logoMakeSub:"I made you 3 options with your business name. Pick the one you like best:", optLabel:"Option ",
+  prodTitle:"Your products or services 📸",
+  prodSub:"Upload a photo of each product — or list the service you offer — with its name and price. Your catalog builds itself from what you put here: these are YOUR products and YOUR services, not samples.",
+  prodAddTitle:"➕ Add a product or service", prodKindQ:"What are you adding?", kindProduct:"📦 A product", kindService:"🛠️ A service",
+  photoProduct:"Product photo", photoService:"Service photo (optional)", prodUploadPhoto:"📷 Upload the photo", prodPhotoOk:"This is how it will look in your catalog 👆",
+  nameProduct:"Product name", nameService:"Service name", phProduct:"E.g. Pastor tacos (3)", phService:"E.g. Haircut and beard trim",
+  priceLabel:"Price (US $)", pricePh:"E.g. 12.50",
+  durLabel:`Duration <span style="color:var(--muted);font-weight:400">(optional)</span>`, durPh:"E.g. 45 min",
+  descLabel:`Short description <span style="color:var(--muted);font-weight:400">(optional)</span>`, descPh:"E.g. With pineapple, onion and cilantro",
+  addProduct:"Add product ✓", addService:"Add service ✓", addAnotherProduct:"Add another product ✓", addAnotherService:"Add another service ✓",
+  myProdsTitle:"Your products or services", prodMoreNote:"Have more? Add another one with the form above — add as many as you want.",
+  prodSkip:"I don't have photos handy — build my catalog with samples for my kind of business", remove:"Remove",
+  colorsTitle:"What colors do you like?", colorsSub:"Palettes already proven for your kind of business. Pick one and see how your page looks:",
+  palPrevText:"This is how your page's cover would look", buildBtn:"✨ Build my page",
+  buildingTitle:"Building your page…", buildingSub:"This is what Wix would make you do by hand. WEBI does it for you.",
+  bstep1:"Adding your logo and your colors", bstep2:"Building the cover carousel", bstep3:"Loading your catalog with prices",
+  bstep4:"Connecting your WhatsApp button", bstep5:"Writing your intro", bstep6:"Publishing your web address",
+  siteTitle:"🎉 Your page is live!", siteSub:"This is how your customers see it. Take a look:",
+  siteNext:"I love it — continue →", siteChange:"Change something (colors)",
+  siteNote:`Want a human to make it even better?<br>The Kresnia team can help with the <b>Kresnia Polish</b> module (next screen).`,
+  modTitle:"Your address and your features", modSub:"Your page already lives here, included in your base plan:",
+  addrFreeLabel:"YOUR FREE ADDRESS", addrNote:"Share it on WhatsApp and post it at your shop with your QR code.",
+  baseName:`Base plan "My WEBI page"`, modIntro:"Add only what you need. Each feature adds to your monthly plan — you decide:",
+  totalPerMonth:"YOUR MONTHLY TOTAL", totalNote:"Proposed prototype prices · hosting included · no surprises", modNext:"See my panel →",
+  panelSub:"Running your business is this simple. Everything updates on your page automatically.",
+  statOrders:"Orders today", statMsgs:"WhatsApp messages", statSales:"Today's sales",
+  apptsTitle:"📅 Today's appointments", ordersTitle:"Recent orders", msgsTitle:"Recent messages",
+  msg1Q:`"What time do you close today?"`, msg1Meta:"WhatsApp · 5 min ago", msg2Q:`"I'd like to order for Saturday"`, msg2Meta:"WhatsApp · 22 min ago",
+  stNew:"New", stPrep:"Preparing", stReady:"Ready", stConfirmed:"Confirmed",
+  impulsaTitle:"🚀 IMPULSA by Kresnia", impulsaText:"Your business, selling on its own: content for your social media, campaigns and customer reactivation, automatic inside your panel.", impulsaBtn:"Turn it on in Modules",
+  panelViewSite:"View my page as a customer", panelRestart:"↺ Try with another business", panelNote:"WEBI by Kresnia prototype — sample data, no real payments.",
+  footLine:`WEBI by Kresnia · "You tell it. WEBI builds it." · Phase 1 Prototype`,
+  alTrade:"Choose your kind of business 👆", alBizName:"Type your business name ✍️", alName:"Type the name ✍️", alPrice:"Type the price 💲",
+  alTime:"Pick your appointment time ⏰", alBkName:"Type your name ✍️",
+  cfNoLogo:"You haven't picked a logo yet. WEBI can continue without one and you can add it later. Shall we continue?",
+  cfNoProducts:"You didn't add any products or services. Shall I build your catalog with samples for your kind of business? You can change them later.",
+  waOrder:"💬 Order on WhatsApp", waBook:"💬 Book on WhatsApp", waWrite:"💬 Message us on WhatsApp",
+  slidePhotosT:"Real photos & prices", slidePhotosS:"Our catalog, exactly as it is", slideWaT:"Order on WhatsApp", slideWaS:"We reply right away",
+  aboutTitle:"About us", catTitle:"Catalog",
+  catIntroOwn:"These are YOUR products and services, with your photos and your prices — that's how they landed on your page.",
+  catIntroSample:`Tap "Order on WhatsApp" on anything you like and your order goes straight to the business.`,
+  bkTitle:"📅 Book your appointment", bkDesc:"Pick your service, the day and the time. No calls — your appointment is booked instantly.",
+  bkServiceQ:"Which service do you want?", bkDayQ:"Which day?", bkTimeQ:"What time?", bkNameLabel:"Your name", bkNamePh:"E.g. Carlos M.", bkConfirm:"Confirm booking ✓",
+  todayWord:"Today", hoursTitle:"Hours & contact",
+  hoursText:`🕘 Monday to Saturday · 9:00 a.m. – 8:00 p.m.<br>📍 Your city · Ask about home delivery`,
+  siteFoot:"Made with WEBI by Kresnia",
+  yourBusiness:"Your Business"
+},
+es:{
+  docTitle:"WEBI by Kresnia — Prototipo", prototype:"PROTOTIPO",
+  greet:"Hola, soy WEBI 👋", slogan:"Cuéntalo. WEBI lo arma.",
+  welcomeSub:`Cuéntame de tu negocio y yo armo tu página lista para vender. <b>Vende productos o da servicios — WEBI arma tu página</b>, con tienda, catálogo y citas. Sin saber nada de tecnología.`,
+  startBtn:"Empezar — es gratis verla",
+  welcomeNote:`Página + tienda + catálogo — y citas, si trabajas con citas — en una sola plática.<br>Hecho para negocios de Estados Unidos y México.`,
+  back:"← Atrás",
+  bizTitle:"Cuéntame de tu negocio", bizSub:"Primero: ¿qué tipo de negocio tienes?",
+  trade_restaurante:"Restaurante", trade_tienda:"Tienda / Boutique", trade_servicios:"Servicios", trade_cafeteria:"Cafetería", trade_otro:"Otro negocio",
+  bizNameLabel:"¿Cómo se llama tu negocio?", bizNamePh:"Ej. Taquería La Catrina",
+  bizSellLabel:"¿Qué vendes o qué servicio das?", bizSellPh:"Ej. Tacos, quesadillas y aguas frescas",
+  bookQ:"¿Trabajas con citas?", bookYes:"📅 Sí, con citas", bookNo:"No, solo vendo",
+  bookNote:"Si das servicios con horario — cortes, clases, consultas, reparaciones — tus clientes podrán apartar su cita solos desde tu página, sin llamarte.",
+  next:"Seguir →",
+  logoTitle:"¿Ya tienes logotipo?", logoSub:"Si tienes uno, súbelo. Si no, te hago uno ahorita mismo, sin costo extra.",
+  logoHave:"📤 Ya tengo logo", logoHaveSub:"Toca y elige la imagen de tu logo.", logoUpload:"Subir mi logo", logoUpOk:"¡Perfecto! Este será tu logo.",
+  logoMake:"🎨 No tengo, hazme uno", logoMakeSub:"Te hice 3 opciones con el nombre de tu negocio. Elige la que más te guste:", optLabel:"Opción ",
+  prodTitle:"Tus productos o servicios 📸",
+  prodSub:"Sube la foto de cada producto — o anota el servicio que das — con su nombre y su precio. Tu catálogo se arma solo con lo que pongas aquí: son TUS productos y TUS servicios, no ejemplos.",
+  prodAddTitle:"➕ Agregar un producto o servicio", prodKindQ:"¿Qué vas a agregar?", kindProduct:"📦 Un producto", kindService:"🛠️ Un servicio",
+  photoProduct:"Foto del producto", photoService:"Foto del servicio (opcional)", prodUploadPhoto:"📷 Subir la foto", prodPhotoOk:"Así se verá en tu catálogo 👆",
+  nameProduct:"Nombre del producto", nameService:"Nombre del servicio", phProduct:"Ej. Tacos al pastor (3)", phService:"Ej. Corte de cabello y barba",
+  priceLabel:"Precio ($ dólares)", pricePh:"Ej. 12.50",
+  durLabel:`Duración <span style="color:var(--muted);font-weight:400">(opcional)</span>`, durPh:"Ej. 45 min",
+  descLabel:`Descripción corta <span style="color:var(--muted);font-weight:400">(opcional)</span>`, descPh:"Ej. Con piña, cebolla y cilantro",
+  addProduct:"Agregar producto ✓", addService:"Agregar servicio ✓", addAnotherProduct:"Agregar otro producto ✓", addAnotherService:"Agregar otro servicio ✓",
+  myProdsTitle:"Tus productos o servicios", prodMoreNote:"¿Tienes más? Sube otro con el formulario de arriba — agrega todos los que quieras.",
+  prodSkip:"No tengo fotos a la mano — arma mi catálogo con ejemplos de mi giro", remove:"Quitar",
+  colorsTitle:"¿Qué colores te gustan?", colorsSub:"Paletas ya probadas para tu giro. Elige una y mira cómo se ve tu página:",
+  palPrevText:"Así se vería la portada de tu página", buildBtn:"✨ Armar mi página",
+  buildingTitle:"Armando tu página…", buildingSub:"Esto es lo que Wix te haría hacer a mano. WEBI lo hace solo.",
+  bstep1:"Poniendo tu logo y tus colores", bstep2:"Armado el carrusel de portada", bstep3:"Cargando tu catálogo con precios",
+  bstep4:"Conectando tu botón de WhatsApp", bstep5:"Escribiendo tu presentación", bstep6:"Publicando tu dirección web",
+  siteTitle:"🎉 ¡Tu página está viva!", siteSub:"Así la ven tus clientes. Revísala:",
+  siteNext:"Me encanta — seguir →", siteChange:"Cambiar algo (colores)",
+  siteNote:`¿Quieres que un humano la deje todavía mejor?<br>El equipo Kresnia te ayuda con el módulo <b>Pulido Kresnia</b> (siguiente pantalla).`,
+  modTitle:"Tu dirección y tus funciones", modSub:"Tu página ya vive aquí, incluida en tu plan base:",
+  addrFreeLabel:"TU DIRECCIÓN GRATIS", addrNote:"Compártela por WhatsApp y pégala en tu local con tu código QR.",
+  baseName:`Plan base "Mi página WEBI"`, modIntro:"Agrega solo lo que necesites. Cada función suma a tu mensualidad — tú decides:",
+  totalPerMonth:"TU TOTAL AL MES", totalNote:"Precios propuestos del prototipo · hosting incluido · sin sorpresas", modNext:"Ver mi panel →",
+  panelSub:"Así de simple es manejar tu negocio. Todo se actualiza solo en tu página.",
+  statOrders:"Pedidos hoy", statMsgs:"Mensajes WhatsApp", statSales:"Ventas de hoy",
+  apptsTitle:"📅 Citas de hoy", ordersTitle:"Pedidos recientes", msgsTitle:"Mensajes recientes",
+  msg1Q:`"¿A qué hora cierran hoy?"`, msg1Meta:"WhatsApp · hace 5 min", msg2Q:`"Quiero pedir para el sábado"`, msg2Meta:"WhatsApp · hace 22 min",
+  stNew:"Nuevo", stPrep:"En preparación", stReady:"Listo", stConfirmed:"Confirmada",
+  impulsaTitle:"🚀 IMPULSA by Kresnia", impulsaText:"Tu negocio, vendiendo solo: contenido para tus redes, campañas y reactivación de clientes, automáticos dentro de tu panel.", impulsaBtn:"Actívalo en Módulos",
+  panelViewSite:"Ver mi página como cliente", panelRestart:"↺ Probar con otro negocio", panelNote:"Prototipo WEBI by Kresnia — datos de ejemplo, sin pagos reales.",
+  footLine:`WEBI by Kresnia · "Cuéntalo. WEBI lo arma." · Prototipo Fase 1`,
+  alTrade:"Elige el tipo de tu negocio 👆", alBizName:"Escribe el nombre de tu negocio ✍️", alName:"Escribe el nombre ✍️", alPrice:"Escribe el precio 💲",
+  alTime:"Elige la hora de tu cita ⏰", alBkName:"Escribe tu nombre ✍️",
+  cfNoLogo:"Todavía no elegiste logo. WEBI puede seguir sin uno y lo agregas después. ¿Seguimos?",
+  cfNoProducts:"No agregaste productos ni servicios. ¿Armo tu catálogo con ejemplos de tu giro? Los puedes cambiar después.",
+  waOrder:"💬 Pedir por WhatsApp", waBook:"💬 Apartar por WhatsApp", waWrite:"💬 Escríbenos por WhatsApp",
+  slidePhotosT:"Fotos y precios reales", slidePhotosS:"Nuestro catálogo, tal cual es", slideWaT:"Pide por WhatsApp", slideWaS:"Te atendemos de inmediato",
+  aboutTitle:"Nosotros", catTitle:"Catálogo",
+  catIntroOwn:"Estos son TUS productos y servicios, con tus fotos y tus precios — así quedaron en tu página.",
+  catIntroSample:`Toca "Pedir por WhatsApp" en lo que te guste y tu pedido llega directo al negocio.`,
+  bkTitle:"📅 Reserva tu cita", bkDesc:"Elige tu servicio, el día y la hora. Sin llamadas — tu cita queda apartada al momento.",
+  bkServiceQ:"¿Qué servicio quieres?", bkDayQ:"¿Qué día?", bkTimeQ:"¿A qué hora?", bkNameLabel:"Tu nombre", bkNamePh:"Ej. Carlos M.", bkConfirm:"Confirmar cita ✓",
+  todayWord:"Hoy", hoursTitle:"Horario y contacto",
+  hoursText:`🕘 Lunes a sábado · 9:00 a.m. – 8:00 p.m.<br>📍 Tu ciudad · Pregunta por entregas a domicilio`,
+  siteFoot:"Hecha con WEBI by Kresnia",
+  yourBusiness:"Tu Negocio"
+}};
+function t(k){ return (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k; }
+
+function setLang(l){
+  if(l !== 'en' && l !== 'es') return;
+  S.lang = l;
+  applyLang();
+}
+function updatePill(){
+  document.getElementById('lpEn').classList.toggle('on', S.lang==='en');
+  document.getElementById('lpEs').classList.toggle('on', S.lang==='es');
+}
+function applyLang(){
+  document.documentElement.lang = S.lang;
+  document.title = t('docTitle');
+  updatePill();
+  document.querySelectorAll('[data-i]').forEach(el=>{ el.textContent = t(el.dataset.i); });
+  document.querySelectorAll('[data-ih]').forEach(el=>{ el.innerHTML = t(el.dataset.ih); });
+  document.querySelectorAll('[data-ip]').forEach(el=>{ el.placeholder = t(el.dataset.ip); });
+  setProdKind(prodKind);
+  renderLogoOpts();
+  renderMyProds();
+  renderPalettes();
+  renderModules();
+  const active = document.querySelector('.screen.active');
+  if(active && active.id === 's-site') buildSite();
+  if(active && active.id === 's-panel') buildPanel();
+  if(active && active.id === 's-modules') document.getElementById('addrBox').textContent = slug() + ".holawebi.com";
+}
+
 const CATALOGS = {
+es:{
   restaurante:{ label:"Restaurante", icon:"🍽️", tagline:"Sabor casero, como en casa",
     items:[["🌮","Tacos al pastor (3)","$12.00"],["🫔","Quesadilla de hongos","$9.50"],["🥣","Pozole rojo (grande)","$14.00"],["🧆","Flautas de pollo (4)","$11.00"],["🥤","Agua fresca de horchata","$4.50"],["🍮","Flan napolitano","$5.00"]],
     slides:[["🌮","Lo más pedido","Tacos al pastor con todo"],["🔥","Especial de la casa","Salsas hechas en casa, todos los días"],["🚗","Pide y recoge","Tu pedido listo por WhatsApp"]]},
@@ -386,24 +549,41 @@ const CATALOGS = {
   otro:{ label:"Mi negocio", icon:"✨", tagline:"Calidad y buen servicio, siempre",
     items:[["📦","Producto estrella","$25.00"],["🎁","Paquete favorito","$45.00"],["⭐","Servicio premium","$60.00"],["🛒","Producto de temporada","$18.00"],["💼","Servicio a domicilio","desde $35"],["🎉","Promoción del mes","$29.00"]],
     slides:[["✨","Bienvenido","Esto es lo que hacemos por ti"],["⭐","Lo favorito de los clientes","Pregunta por WhatsApp"],["📲","Pide fácil","Te atendemos de inmediato"]]}
-};
+},
+en:{
+  restaurante:{ label:"Restaurant", icon:"🍽️", tagline:"Homestyle flavor, just like home",
+    items:[["🌮","Pastor tacos (3)","$12.00"],["🫔","Mushroom quesadilla","$9.50"],["🥣","Red pozole (large)","$14.00"],["🧆","Chicken flautas (4)","$11.00"],["🥤","Horchata agua fresca","$4.50"],["🍮","Neapolitan flan","$5.00"]],
+    slides:[["🌮","Most ordered","Pastor tacos with everything"],["🔥","House special","Homemade salsas, made fresh daily"],["🚗","Order & pick up","Your order ready via WhatsApp"]]},
+  tienda:{ label:"Store / Boutique", icon:"🛍️", tagline:"New arrivals, every week",
+    items:[["👗","Floral seasonal dress","$39.00"],["👚","Hand-embroidered blouse","$28.00"],["👜","Handmade leather bag","$65.00"],["👕","Premium basic tee","$19.00"],["🧢","Embroidered cap","$16.00"],["👟","Urban sneakers","$55.00"]],
+    slides:[["🛍️","New collection","Just arrived — come see it"],["💃","Build your outfit","Mix, match and wear it out"],["📦","Shipping across the USA & Mexico","Ask on WhatsApp"]]},
+  servicios:{ label:"Services", icon:"🧰", tagline:"Guaranteed work, on time",
+    items:[["🌿","Lawn mowing & cleanup","from $60","1–2 hrs"],["✂️","Tree trimming","from $120","2–3 hrs"],["💧","Irrigation installation","from $180","half a day"],["🧹","Deep patio cleaning","from $90","2 hrs"],["🪴","Garden design","from $250","1 day"],["🔧","Minor repairs","from $75","1 hr"]],
+    slides:[["🌿","Your yard, spotless","Without lifting a finger"],["📸","Before & after","See our work"],["📲","Free quote","On WhatsApp, in minutes"]]},
+  cafeteria:{ label:"Coffee shop", icon:"☕", tagline:"Your favorite break of the day",
+    items:[["☕","Classic cappuccino","$4.75"],["🧋","Iced horchata latte","$5.50"],["🥐","Butter croissant","$3.75"],["🍰","Tres leches cake","$6.00"],["🫖","Hot chocolate","$4.25"],["🥪","House sandwich","$8.50"]],
+    slides:[["☕","Freshly made","Beans ground to order"],["⭐","Regulars' perk","Your tenth coffee is on the house"],["🛎️","Order ahead","No lines — via WhatsApp"]]},
+  otro:{ label:"My business", icon:"✨", tagline:"Quality and great service, always",
+    items:[["📦","Star product","$25.00"],["🎁","Favorite bundle","$45.00"],["⭐","Premium service","$60.00"],["🛒","Seasonal product","$18.00"],["💼","Home-delivery service","from $35"],["🎉","Deal of the month","$29.00"]],
+    slides:[["✨","Welcome","Here's what we do for you"],["⭐","Customer favorite","Ask on WhatsApp"],["📲","Easy ordering","We reply right away"]]}
+}};
 
 const PALETTES = [
-  {name:"Morado WEBI", p:"#7C3AED", p2:"#4C1D95", ph:"#EDE9FE"},
-  {name:"Rojo taquería", p:"#DC2626", p2:"#7F1D1D", ph:"#FEE2E2"},
-  {name:"Verde fresco", p:"#059669", p2:"#064E3B", ph:"#D1FAE5"},
-  {name:"Azul confianza", p:"#2563EB", p2:"#1E3A8A", ph:"#DBEAFE"},
-  {name:"Negro elegante", p:"#1F2937", p2:"#030712", ph:"#E5E7EB"}
+  {en:"WEBI Purple", es:"Morado WEBI", p:"#7C3AED", p2:"#4C1D95", ph:"#EDE9FE"},
+  {en:"Taqueria Red", es:"Rojo taquería", p:"#DC2626", p2:"#7F1D1D", ph:"#FEE2E2"},
+  {en:"Fresh Green", es:"Verde fresco", p:"#059669", p2:"#064E3B", ph:"#D1FAE5"},
+  {en:"Trust Blue", es:"Azul confianza", p:"#2563EB", p2:"#1E3A8A", ph:"#DBEAFE"},
+  {en:"Elegant Black", es:"Negro elegante", p:"#1F2937", p2:"#030712", ph:"#E5E7EB"}
 ];
 
 const MODULES = [
-  ["Dominio propio","Conecta tu propio dominio (tunegocio.com) con ayuda guiada de Kresnia.",5,100],
-  ["Idioma extra (inglés)","Toda tu página y tu catálogo también en inglés.",7,140],
-  ["WhatsApp Pro","Pedidos ordenados por WhatsApp, confirmaciones y recordatorios automáticos a tus clientes.",9,180],
-  ["Pagos avanzados","Cobra con tarjeta en tu página, y en México también OXXO y SPEI.",9,180],
-  ["Reservas y citas","Tus clientes apartan su cita solos desde tu página, sin llamadas.",7,140],
-  ["IMPULSA","Marketing automático: contenido, campañas y reactivación de clientes. Tu negocio, vendiendo solo.",29,580],
-  ["Pulido Kresnia","El equipo Kresnia deja tu página chingona: diseño, textos y fotos a petición.",15,300]
+  {usd:5, mxn:100, en:["Your own domain","Connect your own domain (yourbusiness.com) with guided help from Kresnia."], es:["Dominio propio","Conecta tu propio dominio (tunegocio.com) con ayuda guiada de Kresnia."]},
+  {usd:7, mxn:140, langMod:true, en:["Spanish language","Your whole page and catalog in Spanish too."], es:["Idioma inglés","Toda tu página y tu catálogo también en inglés."]},
+  {usd:9, mxn:180, en:["WhatsApp Pro","Tidy WhatsApp orders, automatic confirmations and reminders for your customers."], es:["WhatsApp Pro","Pedidos ordenados por WhatsApp, confirmaciones y recordatorios automáticos a tus clientes."]},
+  {usd:9, mxn:180, en:["Advanced payments","Charge by card right on your page — and in Mexico, OXXO and SPEI too."], es:["Pagos avanzados","Cobra con tarjeta en tu página, y en México también OXXO y SPEI."]},
+  {usd:7, mxn:140, en:["Bookings & appointments","Your customers book their own appointment from your page, no calls."], es:["Reservas y citas","Tus clientes apartan su cita solos desde tu página, sin llamadas."]},
+  {usd:29, mxn:580, en:["IMPULSA","Automatic marketing: content, campaigns and customer reactivation. Your business, selling on its own."], es:["IMPULSA","Marketing automático: contenido, campañas y reactivación de clientes. Tu negocio, vendiendo solo."]},
+  {usd:15, mxn:300, en:["Kresnia Polish","The Kresnia team makes your page look amazing: design, copy and photos on request."], es:["Pulido Kresnia","El equipo Kresnia deja tu página chingona: diseño, textos y fotos a petición."]}
 ];
 const modOn = MODULES.map(()=>false);
 
@@ -425,27 +605,31 @@ function setBook(v){
   document.getElementById('bookYes').classList.toggle('sel', v);
   document.getElementById('bookNo').classList.toggle('sel', !v);
 }
+function addBtnText(){
+  if(prodKind==='service') return t(S.products.length ? 'addAnotherService' : 'addService');
+  return t(S.products.length ? 'addAnotherProduct' : 'addProduct');
+}
 function setProdKind(k){
   prodKind = k;
   document.getElementById('kindProd').classList.toggle('sel', k==='product');
   document.getElementById('kindSvc').classList.toggle('sel', k==='service');
-  document.getElementById('prodNameLabel').textContent = k==='service' ? 'Nombre del servicio' : 'Nombre del producto';
-  document.getElementById('prodName').placeholder = k==='service' ? 'Ej. Corte de cabello y barba' : 'Ej. Tacos al pastor (3)';
-  document.getElementById('photoLabel').textContent = k==='service' ? 'Foto del servicio (opcional)' : 'Foto del producto';
+  document.getElementById('prodNameLabel').textContent = t(k==='service' ? 'nameService' : 'nameProduct');
+  document.getElementById('prodName').placeholder = t(k==='service' ? 'phService' : 'phProduct');
+  document.getElementById('photoLabel').textContent = t(k==='service' ? 'photoService' : 'photoProduct');
   document.getElementById('durWrap').style.display = k==='service' ? 'block' : 'none';
-  document.getElementById('addProdBtn').textContent = (S.products.length ? 'Agregar otro ' : 'Agregar ') + (k==='service' ? 'servicio ✓' : 'producto ✓');
+  document.getElementById('addProdBtn').textContent = addBtnText();
 }
 function syncName(){ S.name = document.getElementById('bizName').value.trim(); }
-function bizName(){ return S.name || "Mi Negocio"; }
-function cat(){ return CATALOGS[S.trade||'otro']; }
+function bizName(){ return S.name || t('yourBusiness'); }
+function cat(){ return CATALOGS[S.lang][S.trade||'otro']; }
 function esc(t){ return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function slug(){
   return bizName().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'').slice(0,24) || "tunegocio";
 }
 function toLogo(){
   S.sell = document.getElementById('bizSell').value.trim();
-  if(!S.trade){ alert("Elige el tipo de tu negocio 👆"); return; }
-  if(!S.name){ alert("Escribe el nombre de tu negocio ✍️"); return; }
+  if(!S.trade){ alert(t('alTrade')); return; }
+  if(!S.name){ alert(t('alBizName')); return; }
   renderLogoOpts(); go('s-logo');
 }
 function tradeIcon(){
@@ -463,7 +647,7 @@ function renderLogoOpts(){
   for(let i=0;i<3;i++){
     const d = document.createElement('div');
     d.className = 'logo-opt' + (S.logoType==='gen' && S.logoSvg===i ? ' sel':'');
-    d.innerHTML = logoSVG(i) + `<span>Opción ${i+1}</span>`;
+    d.innerHTML = logoSVG(i) + `<span>${t('optLabel')}${i+1}</span>`;
     d.onclick = ()=>{ S.logoType='gen'; S.logoSvg=i; renderLogoOpts(); };
     box.appendChild(d);
   }
@@ -482,11 +666,11 @@ function logoHTML(cls){
   return `<img src="logo_webi.jpg" alt="Logo" class="${cls||''}">`;
 }
 function toProducts(){
-  if(!S.logoType){ if(!confirm("Todavía no elegiste logo. WEBI puede seguir sin uno y lo agregas después. ¿Seguimos?")) return; }
+  if(!S.logoType){ if(!confirm(t('cfNoLogo'))) return; }
   renderMyProds(); go('s-products');
 }
 function toColorsFromProducts(){
-  if(!S.products.length){ if(!confirm("No agregaste productos ni servicios. ¿Armo tu catálogo con ejemplos de tu giro? Los puedes cambiar después.")) return; }
+  if(!S.products.length){ if(!confirm(t('cfNoProducts'))) return; }
   renderPalettes(); go('s-colors');
 }
 function skipProducts(){ renderPalettes(); go('s-colors'); }
@@ -504,8 +688,8 @@ function addProduct(){
   const price = document.getElementById('prodPrice').value;
   const desc = document.getElementById('prodDesc').value.trim();
   const dur = prodKind==='service' ? document.getElementById('prodDur').value.trim() : "";
-  if(!name){ alert("Escribe el nombre ✍️"); return; }
-  if(price==="" || isNaN(parseFloat(price)) || parseFloat(price) < 0){ alert("Escribe el precio 💲"); return; }
+  if(!name){ alert(t('alName')); return; }
+  if(price==="" || isNaN(parseFloat(price)) || parseFloat(price) < 0){ alert(t('alPrice')); return; }
   S.products.push({photo:prodPhoto, name:name, price:parseFloat(price), desc:desc, kind:prodKind, dur:dur});
   prodPhoto = null;
   document.getElementById('prodFile').value = "";
@@ -520,21 +704,21 @@ function delProduct(i){ S.products.splice(i,1); renderMyProds(); }
 function renderMyProds(){
   const wrap = document.getElementById('myProdsWrap');
   const btn = document.getElementById('addProdBtn');
-  btn.textContent = (S.products.length ? "Agregar otro " : "Agregar ") + (prodKind==='service' ? "servicio ✓" : "producto ✓");
+  btn.textContent = addBtnText();
   if(!S.products.length){ wrap.style.display='none'; return; }
   wrap.style.display='block';
-  document.getElementById('myProdsTitle').textContent = "Tus productos o servicios (" + S.products.length + ")";
+  document.getElementById('myProdsTitle').textContent = t('myProdsTitle') + " (" + S.products.length + ")";
   document.getElementById('myProds').innerHTML = S.products.map((p,i)=>`
     <div class="myprod">${p.photo ? `<img src="${p.photo}" alt="">` : `<span class="em">${p.kind==='service' ? '🛠️' : cat().icon}</span>`}
       <div><b>${esc(p.name)}</b><span class="pr">${fmtPrice(p.price)}</span>${p.dur ? `<br><span>⏱ ${esc(p.dur)}</span>` : ""}${p.desc ? `<br><span>${esc(p.desc)}</span>` : ""}</div>
-      <button class="del" onclick="delProduct(${i})" title="Quitar">✕</button></div>`).join('');
+      <button class="del" onclick="delProduct(${i})" title="${t('remove')}">✕</button></div>`).join('');
 }
 function renderPalettes(){
   const box = document.getElementById('palettes'); box.innerHTML="";
   PALETTES.forEach((p,i)=>{
     const d = document.createElement('div');
     d.className = 'pal' + (S.palette===i?' sel':'');
-    d.innerHTML = `<div class="sw"><i style="background:${p.p}"></i><i style="background:${p.p2}"></i><i style="background:${p.ph}"></i></div><b>${p.name}</b>`;
+    d.innerHTML = `<div class="sw"><i style="background:${p.p}"></i><i style="background:${p.p2}"></i><i style="background:${p.ph}"></i></div><b>${p[S.lang]}</b>`;
     d.onclick = ()=>{ S.palette=i; applyPal(); renderPalettes(); };
     box.appendChild(d);
   });
@@ -553,52 +737,67 @@ function toBuilding(){
   steps.forEach((s,i)=> setTimeout(()=>{ s.classList.add('done'); s.querySelector('.ck').textContent='✓'; bar.style.width = ((i+1)/steps.length*100)+'%'; }, 550*(i+1)));
   setTimeout(()=> go('s-site'), 550*steps.length + 800);
 }
+
+const DAYS = { en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+               es:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'] };
+const MONTHS = { en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+                 es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'] };
+function dayLabel(off){
+  const dt = new Date(); dt.setDate(dt.getDate() + (off||0));
+  if(S.lang==='en') return DAYS.en[dt.getDay()] + ', ' + MONTHS.en[dt.getMonth()] + ' ' + dt.getDate();
+  return DAYS.es[dt.getDay()] + ' ' + dt.getDate() + ' de ' + MONTHS.es[dt.getMonth()];
+}
+function bkDoneHTML(){
+  const b = S.booking, day = dayLabel(b.dayOff);
+  if(S.lang==='en') return `🎉 <b>Appointment booked!</b><br>We'll see you on <b>${esc(day)}</b> at <b>${esc(b.time)}</b> for <b>${esc(b.service)}</b>, ${esc(b.name)}. We'll confirm with you on WhatsApp.`;
+  return `🎉 <b>¡Cita apartada!</b><br>Te esperamos el <b>${esc(day)}</b> a las <b>${esc(b.time)}</b> para <b>${esc(b.service)}</b>, ${esc(b.name)}. Te confirmamos por WhatsApp.`;
+}
 function buildSite(){
   const c = cat(), p = PALETTES[S.palette], sell = S.sell || c.tagline;
   document.getElementById('addrBox').textContent = slug() + ".holawebi.com";
   const own = S.products.length > 0;
-  // Coherencia: con productos propios, el carrusel se arma SOLO de los datos del negocio
-  // (nunca de los ejemplos de otro giro); sin productos propios, van los ejemplos de SU giro.
+  // Coherence: with their own products, the carousel is built ONLY from the business's
+  // own data (never from another trade's samples); without them, use THEIR trade's samples.
   const slideData = own
-    ? [["🛍️", bizName(), sell],["📸","Fotos y precios reales","Nuestro catálogo, tal cual es"],["📲","Pide por WhatsApp","Te atendemos de inmediato"]]
+    ? [["🛍️", bizName(), sell],["📸", t('slidePhotosT'), t('slidePhotosS')],["📲", t('slideWaT'), t('slideWaS')]]
     : c.slides;
   S.slideCount = slideData.length;
   const slides = slideData.map((s,i)=>`<div class="car-slide" style="background:linear-gradient(135deg,${p.p},${p.p2})"><div class="em">${s[0]}</div><b>${s[1]}</b><span>${s[2]}</span></div>`).join('');
   const items = own
-    ? S.products.map(pr=>{ const wa = pr.kind==='service' ? '💬 Apartar por WhatsApp' : '💬 Pedir por WhatsApp';
+    ? S.products.map(pr=>{ const wa = pr.kind==='service' ? t('waBook') : t('waOrder');
         return `<div class="prod">${pr.photo ? `<img class="phimg" src="${pr.photo}" alt="">` : `<div class="ph" style="background:${p.ph}">${pr.kind==='service' ? '🛠️' : c.icon}</div>`}<div class="in"><b>${esc(pr.name)}</b>${pr.desc ? `<div class="ds">${esc(pr.desc)}</div>` : ""}${pr.dur ? `<div class="ds">⏱ ${esc(pr.dur)}</div>` : ""}<div class="pr">${fmtPrice(pr.price)}</div><a class="wa-btn" href="#" onclick="return false">${wa}</a></div></div>`; }).join('')
-    : c.items.map(it=>`<div class="prod"><div class="ph" style="background:${p.ph}">${it[0]}</div><div class="in"><b>${it[1]}</b>${it[3] ? `<div class="ds">⏱ ${it[3]}</div>` : ""}<div class="pr">${it[2]}</div><a class="wa-btn" href="#" onclick="return false">${S.trade==='servicios' ? '💬 Apartar por WhatsApp' : '💬 Pedir por WhatsApp'}</a></div></div>`).join('');
-  // ---- Reserva de citas: si dijo Sí, o siempre que el giro es de servicios ----
+    : c.items.map(it=>`<div class="prod"><div class="ph" style="background:${p.ph}">${it[0]}</div><div class="in"><b>${it[1]}</b>${it[3] ? `<div class="ds">⏱ ${it[3]}</div>` : ""}<div class="pr">${it[2]}</div><a class="wa-btn" href="#" onclick="return false">${S.trade==='servicios' ? t('waBook') : t('waOrder')}</a></div></div>`).join('');
+  // ---- Booking: if they said Yes, or whenever the trade is services ----
   const bookOn = S.book===true || S.trade==='servicios';
   S.bookTime = null;
   let bookingHTML = '';
   if(bookOn){
     const bkItems = own ? S.products.map(pr=>({name:pr.name, price:fmtPrice(pr.price)})) : c.items.map(it=>({name:it[1], price:it[2]}));
     const bkOpts = bkItems.map(b=>`<option value="${esc(b.name)}">${esc(b.name)} — ${esc(b.price)}</option>`).join('');
-    const diasN = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-    const mesesN = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
     let dayOpts = '';
-    for(let k=0;k<7;k++){ const dt = new Date(); dt.setDate(dt.getDate()+k);
-      const lbl = diasN[dt.getDay()] + ' ' + dt.getDate() + ' de ' + mesesN[dt.getMonth()];
-      dayOpts += `<option value="${lbl}">${k===0 ? 'Hoy · ' : ''}${lbl}</option>`; }
-    const slotHTML = ['9:00 a.m.','10:30 a.m.','12:00 p.m.','1:30 p.m.','3:00 p.m.','4:30 p.m.'].map(t=>`<button type="button" class="slot" onclick="pickSlot(this,'${t}')">${t}</button>`).join('');
+    for(let k=0;k<7;k++){ dayOpts += `<option value="${k}">${k===0 ? t('todayWord') + ' · ' : ''}${dayLabel(k)}</option>`; }
+    const slotHTML = ['9:00 a.m.','10:30 a.m.','12:00 p.m.','1:30 p.m.','3:00 p.m.','4:30 p.m.'].map(tm=>`<button type="button" class="slot" onclick="pickSlot(this,'${tm}')">${tm}</button>`).join('');
     bookingHTML = `
     <div class="site-sec" id="bkSection" style="background:#F5F0FF">
-      <h4>📅 Reserva tu cita</h4>
-      <p>Elige tu servicio, el día y la hora. Sin llamadas — tu cita queda apartada al momento.</p>
-      <label class="f" style="margin-top:4px">¿Qué servicio quieres?</label>
+      <h4>${t('bkTitle')}</h4>
+      <p>${t('bkDesc')}</p>
+      <label class="f" style="margin-top:4px">${t('bkServiceQ')}</label>
       <select id="bkService">${bkOpts}</select>
-      <label class="f">¿Qué día?</label>
+      <label class="f">${t('bkDayQ')}</label>
       <select id="bkDay">${dayOpts}</select>
-      <label class="f">¿A qué hora?</label>
+      <label class="f">${t('bkTimeQ')}</label>
       <div class="slots" id="bkSlots">${slotHTML}</div>
-      <label class="f">Tu nombre</label>
-      <input type="text" id="bkName" placeholder="Ej. Carlos M.">
+      <label class="f">${t('bkNameLabel')}</label>
+      <input type="text" id="bkName" placeholder="${t('bkNamePh')}">
       <div style="height:12px"></div>
-      <button class="btn" style="background:linear-gradient(120deg,var(--bp),var(--bp2));box-shadow:none" onclick="confirmBooking()">Confirmar cita ✓</button>
+      <button class="btn" style="background:linear-gradient(120deg,var(--bp),var(--bp2));box-shadow:none" onclick="confirmBooking()">${t('bkConfirm')}</button>
       <div class="bkdone" id="bkDone"></div>
     </div>`;
   }
+  const capSell = esc(sell.charAt(0).toUpperCase() + sell.slice(1));
+  const aboutTxt = S.lang==='en'
+    ? `We are <b>${bizName()}</b>. ${capSell}. We're happy to help — order on WhatsApp and we get back to you fast.`
+    : `Somos <b>${bizName()}</b>. ${capSell}. Te atendemos con gusto — pide por WhatsApp y te respondemos rápido.`;
   document.getElementById('genSite').innerHTML = `
     <div class="site-hero">
       <div style="width:84px;height:84px;margin:0 auto;border-radius:22px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center">${logoHTML('')}</div>
@@ -613,34 +812,44 @@ function buildSite(){
       <div class="car-dots" id="carDots">${slideData.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div>
     </div>
     <div class="site-sec">
-      <h4>Nosotros</h4>
-      <p>Somos <b>${bizName()}</b>. ${esc(sell.charAt(0).toUpperCase() + sell.slice(1))}. Te atendemos con gusto — pide por WhatsApp y te respondemos rápido.</p>
-      <h4>Catálogo</h4>
-      <p>${own ? "Estos son TUS productos y servicios, con tus fotos y tus precios — así quedaron en tu página." : "Toca “Pedir por WhatsApp” en lo que te guste y tu pedido llega directo al negocio."}</p>
+      <h4>${t('aboutTitle')}</h4>
+      <p>${aboutTxt}</p>
+      <h4>${t('catTitle')}</h4>
+      <p>${own ? t('catIntroOwn') : t('catIntroSample')}</p>
       <div class="grid">${items}</div>
     </div>${bookingHTML}
     <div class="site-sec" style="background:#FAF8FF">
-      <h4>Horario y contacto</h4>
-      <p>🕘 Lunes a sábado · 9:00 a.m. – 8:00 p.m.<br>📍 Tu ciudad · Pregunta por entregas a domicilio</p>
-      <a class="wa-btn" style="font-size:15px;padding:12px" href="#" onclick="return false">💬 Escríbenos por WhatsApp</a>
+      <h4>${t('hoursTitle')}</h4>
+      <p>${t('hoursText')}</p>
+      <a class="wa-btn" style="font-size:15px;padding:12px" href="#" onclick="return false">${t('waWrite')}</a>
     </div>
-    <div class="site-foot">${bizName()} · Hecha con WEBI by Kresnia</div>`;
+    <div class="site-foot">${bizName()} · ${t('siteFoot')}</div>`;
   S.carIdx = 0;
+  // Restore an existing booking after a re-render (e.g. language switch) — state is never lost.
+  if(bookOn && S.booking){
+    const sv = document.getElementById('bkService');
+    if(sv){ for(const o of sv.options){ if(o.value===S.booking.service){ sv.value = S.booking.service; break; } } }
+    const dy = document.getElementById('bkDay'); if(dy) dy.selectedIndex = S.booking.dayOff || 0;
+    const nm = document.getElementById('bkName'); if(nm) nm.value = S.booking.name;
+    S.bookTime = S.booking.time;
+    document.querySelectorAll('#bkSlots .slot').forEach(s=> s.classList.toggle('sel', s.textContent===S.booking.time));
+    const d = document.getElementById('bkDone'); d.style.display='block'; d.innerHTML = bkDoneHTML();
+  }
 }
-function pickSlot(el, t){
-  S.bookTime = t;
+function pickSlot(el, tm){
+  S.bookTime = tm;
   document.querySelectorAll('#bkSlots .slot').forEach(s=> s.classList.toggle('sel', s===el));
 }
 function confirmBooking(){
   const svc = document.getElementById('bkService').value;
-  const day = document.getElementById('bkDay').value;
+  const dayOff = parseInt(document.getElementById('bkDay').value, 10) || 0;
   const name = document.getElementById('bkName').value.trim();
-  if(!S.bookTime){ alert("Elige la hora de tu cita ⏰"); return; }
-  if(!name){ alert("Escribe tu nombre ✍️"); return; }
-  S.booking = {service:svc, day:day, time:S.bookTime, name:name};
+  if(!S.bookTime){ alert(t('alTime')); return; }
+  if(!name){ alert(t('alBkName')); return; }
+  S.booking = {service:svc, dayOff:dayOff, time:S.bookTime, name:name};
   const d = document.getElementById('bkDone');
   d.style.display = 'block';
-  d.innerHTML = `🎉 <b>¡Cita apartada!</b><br>Te esperamos el <b>${esc(day)}</b> a las <b>${esc(S.bookTime)}</b> para <b>${esc(svc)}</b>, ${esc(name)}. Te confirmamos por WhatsApp.`;
+  d.innerHTML = bkDoneHTML();
   d.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function carMove(d){
@@ -652,19 +861,20 @@ function carMove(d){
 function renderModules(){
   const box = document.getElementById('modList'); box.innerHTML="";
   MODULES.forEach((m,i)=>{
+    const nm = m[S.lang];
     const d = document.createElement('div');
     d.className = 'mod' + (modOn[i]?' on':'');
-    d.innerHTML = `<div class="tg"></div><div><b>${m[0]}</b><p>${m[1]}</p></div><div class="price">+$${m[2]} USD<small>$${m[3]} MXN</small></div>`;
+    d.innerHTML = `<div class="tg"></div><div><b>${nm[0]}</b><p>${nm[1]}</p></div><div class="price">+$${m.usd} USD<small>$${m.mxn} MXN</small></div>`;
     d.onclick = ()=>{ modOn[i]=!modOn[i]; renderModules(); };
     box.appendChild(d);
   });
-  const u = 19 + MODULES.reduce((a,m,i)=> a + (modOn[i]? m[2]:0), 0);
-  const x = 380 + MODULES.reduce((a,m,i)=> a + (modOn[i]? m[3]:0), 0);
+  const u = 19 + MODULES.reduce((a,m,i)=> a + (modOn[i]? m.usd:0), 0);
+  const x = 380 + MODULES.reduce((a,m,i)=> a + (modOn[i]? m.mxn:0), 0);
   document.getElementById('totalUsd').textContent = "$" + u + " USD";
-  document.getElementById('totalMxn').textContent = "≈ $" + x.toLocaleString('es-MX') + " MXN";
+  document.getElementById('totalMxn').textContent = "≈ $" + x.toLocaleString(S.lang==='en' ? 'en-US' : 'es-MX') + " MXN";
 }
 function buildPanel(){
-  document.getElementById('panelTitle').textContent = "Panel de " + bizName();
+  document.getElementById('panelTitle').textContent = S.lang==='en' ? bizName() + " — your panel" : "Panel de " + bizName();
   const c = cat();
   let picks;
   if(S.products.length){
@@ -672,18 +882,19 @@ function buildPanel(){
   } else {
     picks = [c.items[0], c.items[2], c.items[1]].map(it=>({em:it[0], name:it[1].replace(/\s*\(.*?\)/,''), price:it[2]}));
   }
+  const mins = [4,18,35];
   document.getElementById('orders').innerHTML = picks.map((it,i)=>`
-    <div class="order"><span class="em">${it.em}</span><div><b>${esc(it.name)}</b><span>${it.price} · Pedido por WhatsApp · hace ${[4,18,35][i]} min</span></div><span class="st ${i===0?'new':''}">${i===0?'Nuevo':(i===1?'En preparación':'Listo')}</span></div>`).join('');
-  // ---- Citas de hoy (si trabaja con citas, o su giro es de servicios) ----
+    <div class="order"><span class="em">${it.em}</span><div><b>${esc(it.name)}</b><span>${S.lang==='en' ? `${it.price} · WhatsApp order · ${mins[i]} min ago` : `${it.price} · Pedido por WhatsApp · hace ${mins[i]} min`}</span></div><span class="st ${i===0?'new':''}">${i===0 ? t('stNew') : (i===1 ? t('stPrep') : t('stReady'))}</span></div>`).join('');
+  // ---- Today's appointments (if they work by appointment, or their trade is services) ----
   const awrap = document.getElementById('apptsWrap');
   const bookOn = S.book===true || S.trade==='servicios';
   if(bookOn || S.booking){
     awrap.style.display = 'block';
     const svcNames = S.products.length ? S.products.map(pr=>pr.name) : c.items.map(it=>it[1]);
     const rows = [];
-    if(S.booking) rows.push({name:S.booking.service, meta:S.booking.day + ' · ' + S.booking.time + ' · ' + S.booking.name, st:'Nueva', cls:'new'});
-    rows.push({name:svcNames[0] || 'Servicio', meta:'Hoy · 11:00 a.m. · María G.', st:'Confirmada', cls:''});
-    if(svcNames.length > 1) rows.push({name:svcNames[1], meta:'Hoy · 1:30 p.m. · Juan P.', st:'Confirmada', cls:''});
+    if(S.booking) rows.push({name:S.booking.service, meta:dayLabel(S.booking.dayOff) + ' · ' + S.booking.time + ' · ' + S.booking.name, st:t('stNew'), cls:'new'});
+    rows.push({name:svcNames[0] || 'Servicio', meta:t('todayWord') + ' · 11:00 a.m. · María G.', st:t('stConfirmed'), cls:''});
+    if(svcNames.length > 1) rows.push({name:svcNames[1], meta:t('todayWord') + ' · 1:30 p.m. · Juan P.', st:t('stConfirmed'), cls:''});
     document.getElementById('appts').innerHTML = rows.map(r=>`
     <div class="order"><span class="em">📅</span><div><b>${esc(r.name)}</b><span>${esc(r.meta)}</span></div><span class="st ${r.cls}">${r.st}</span></div>`).join('');
   } else {
@@ -703,7 +914,7 @@ function restart(){
   renderMyProds();
   go('s-welcome');
 }
-renderModules();
+applyLang();
 // Demo deep-links for verification: index.html#demo/<screen>
 (function(){
   const m = location.hash.match(/^#demo\/(\w+)/);
