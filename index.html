@@ -6,7 +6,7 @@
 <title>WEBI by Kresnia — Prototype</title>
 <style>
   :root{
-    --webi:#7C3AED; --webi-dark:#4C1D95; --webi-soft:#EDE9FE; --webi-pink:#C084FC;
+    --webi:#7C00FF; --webi-dark:#4A00B4; --webi-soft:#EFE7FF; --webi-pink:#C084FC; --neon:#39FF14;
     --ink:#1F1235; --muted:#6B6580; --card:#ffffff; --bg:#F5F2FC;
     --ok:#16A34A; --wa:#25D366; --wa-dark:#128C4B;
     --bp:#7C3AED; --bp2:#4C1D95; --bt:#ffffff; /* business theme, set by palette */
@@ -14,14 +14,14 @@
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  .topbar{background:linear-gradient(120deg,var(--webi-dark),var(--webi));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
+  .topbar{background:linear-gradient(120deg,var(--webi-dark),var(--webi));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--neon)}
   .topbar img{width:34px;height:34px;border-radius:10px;object-fit:cover;background:#fff}
   .topbar b{font-size:17px;letter-spacing:.5px}
   .topbar span{font-size:12px;opacity:.85}
   .topbar .demo{margin-left:auto;font-size:11px;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px}
   .langpill{position:fixed;right:14px;bottom:14px;z-index:99;display:flex;background:#fff;border:2px solid var(--webi-soft);border-radius:99px;overflow:hidden;box-shadow:0 8px 24px rgba(76,29,149,.28)}
   .langpill button{border:none;background:#fff;color:var(--webi-dark);font-weight:800;font-size:14px;padding:9px 16px;cursor:pointer;font-family:inherit}
-  .langpill button.on{background:var(--webi);color:#fff}
+  .langpill button.on{background:var(--neon);color:#160A2E}
   .wrap{max-width:430px;margin:0 auto;padding:18px 16px 40px}
   @media(min-width:760px){.wrap{max-width:520px}}
   .screen{display:none;animation:fade .35s ease}
@@ -29,29 +29,29 @@
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .dots{display:flex;gap:6px;justify-content:center;margin:4px 0 18px}
   .dots i{width:8px;height:8px;border-radius:99px;background:#D8D2EA}
-  .dots i.on{background:var(--webi);width:22px}
+  .dots i.on{background:var(--neon);width:22px}
   h1{font-size:27px;line-height:1.15;margin:10px 0 8px}
   h2{font-size:22px;margin:8px 0 6px}
   p.sub{color:var(--muted);font-size:16px;line-height:1.45;margin:0 0 18px}
   .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 6px 24px rgba(76,29,149,.08);margin-bottom:14px}
-  .btn{display:block;width:100%;border:none;cursor:pointer;background:linear-gradient(120deg,var(--webi),var(--webi-dark));color:#fff;font-size:18px;font-weight:700;padding:16px;border-radius:16px;box-shadow:0 8px 20px rgba(124,58,237,.35)}
+  .btn{display:block;width:100%;border:none;cursor:pointer;background:var(--neon);color:#160A2E;font-size:18px;font-weight:800;padding:16px;border-radius:16px;box-shadow:0 8px 22px rgba(57,255,20,.45)}
   .btn:active{transform:scale(.98)}
   .btn.ghost{background:#fff;color:var(--webi-dark);border:2px solid var(--webi-soft);box-shadow:none}
   .btn.wa{background:var(--wa);box-shadow:0 8px 20px rgba(37,211,102,.35)}
   .btn.small{font-size:15px;padding:12px}
   .back{background:none;border:none;color:var(--muted);font-size:15px;cursor:pointer;padding:6px 0;margin-bottom:6px}
-  .hero-logo{width:150px;height:150px;border-radius:36px;object-fit:cover;display:block;margin:14px auto 6px;box-shadow:0 12px 30px rgba(76,29,149,.25)}
+  .hero-logo{width:150px;height:150px;border-radius:36px;object-fit:cover;display:block;margin:14px auto 6px;box-shadow:0 0 0 3px var(--neon),0 12px 30px rgba(76,29,149,.25)}
   .slogan{text-align:center;color:var(--webi-dark);font-weight:700;font-size:17px;margin:6px 0 2px}
   .center{text-align:center}
   .trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
   .trade{border:2px solid var(--webi-soft);background:#fff;border-radius:18px;padding:18px 10px;text-align:center;cursor:pointer;font-size:16px;font-weight:600}
   .trade .ic{font-size:34px;display:block;margin-bottom:6px}
-  .trade.sel{border-color:var(--webi);background:var(--webi-soft)}
+  .trade.sel{border-color:var(--neon);background:#EDFFE6}
   label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
   input[type=text]{width:100%;font-size:17px;padding:14px;border:2px solid #E4DEF5;border-radius:14px;outline:none;background:#fff}
-  input[type=text]:focus{border-color:var(--webi)}
+  input[type=text]:focus{border-color:var(--neon)}
   input[type=number]{width:100%;font-size:17px;padding:14px;border:2px solid #E4DEF5;border-radius:14px;outline:none;background:#fff}
-  input[type=number]:focus{border-color:var(--webi)}
+  input[type=number]:focus{border-color:var(--neon)}
   .myprod{display:flex;gap:10px;background:#fff;border-radius:14px;padding:10px;align-items:center;margin-bottom:9px;box-shadow:0 3px 10px rgba(76,29,149,.05)}
   .myprod img{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none}
   .myprod .em{font-size:28px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;background:var(--webi-soft);border-radius:10px;flex:none}
@@ -63,14 +63,14 @@
   .prod .ds{font-size:12px;color:var(--muted);margin:2px 0 6px;line-height:1.35}
   .logo-opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
   .logo-opt{border:2px solid var(--webi-soft);border-radius:16px;padding:8px;background:#fff;cursor:pointer;text-align:center}
-  .logo-opt.sel{border-color:var(--webi)}
+  .logo-opt.sel{border-color:var(--neon)}
   .logo-opt svg{width:100%;height:auto;display:block}
   .logo-opt span{font-size:12px;color:var(--muted)}
   .up-preview{display:none;margin-top:12px;text-align:center}
   .up-preview img{max-width:150px;max-height:150px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
   .palettes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .pal{border:2px solid var(--webi-soft);border-radius:16px;padding:12px;cursor:pointer;background:#fff}
-  .pal.sel{border-color:var(--webi)}
+  .pal.sel{border-color:var(--neon)}
   .pal .sw{display:flex;gap:6px;margin-bottom:8px}
   .pal .sw i{width:30px;height:30px;border-radius:10px;display:block}
   .pal b{font-size:15px}
@@ -78,9 +78,9 @@
   .build-steps div{font-size:17px;padding:9px 0;color:#B9B2D0;display:flex;gap:10px;align-items:center}
   .build-steps div.done{color:var(--ink);font-weight:600}
   .build-steps div .ck{width:26px;height:26px;border-radius:99px;background:#E4DEF5;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
-  .build-steps div.done .ck{background:var(--ok);color:#fff}
+  .build-steps div.done .ck{background:var(--neon);color:#160A2E}
   .bar{height:10px;background:#E4DEF5;border-radius:99px;overflow:hidden;max-width:320px;margin:14px auto}
-  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--webi),var(--webi-pink));transition:width .4s}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--webi),var(--neon));transition:width .4s}
   /* ------- generated site ------- */
   .site{border-radius:22px;overflow:hidden;box-shadow:0 14px 40px rgba(31,18,53,.22);background:#fff;margin-bottom:14px}
   .site-hero{background:linear-gradient(135deg,var(--bp),var(--bp2));color:var(--bt);padding:26px 20px 22px;text-align:center}
@@ -114,10 +114,10 @@
   .addr-box{background:var(--webi-soft);border:2px dashed var(--webi);border-radius:16px;padding:16px;text-align:center;margin-bottom:14px}
   .addr-box .a{font-size:19px;font-weight:800;color:var(--webi-dark);word-break:break-all}
   .mod{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #EFEAFB;border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer}
-  .mod.on{border-color:var(--webi);background:#FBF9FF}
+  .mod.on{border-color:var(--neon);background:#F4FFEF}
   .mod .tg{width:46px;height:26px;border-radius:99px;background:#D8D2EA;flex:none;position:relative;margin-top:2px}
   .mod .tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:99px;background:#fff;transition:.2s}
-  .mod.on .tg{background:var(--webi)}
+  .mod.on .tg{background:var(--neon)}
   .mod.on .tg::after{left:23px}
   .mod b{font-size:16px;display:block}
   .mod p{margin:2px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
@@ -167,7 +167,7 @@
 <!-- 1 · WELCOME -->
 <section class="screen active" id="s-welcome">
   <img class="hero-logo" src="logo_webi.jpg" alt="WEBI">
-  <h1 class="center" data-i="greet">Hello, I'm WEBI 👋</h1>
+  <h1 class="center" data-i="greet">Hola, I'm WEBI 👋</h1>
   <p class="slogan" data-i="slogan">You tell it. WEBI builds it.</p>
   <p class="sub center" data-ih="welcomeSub">Tell me about your business and I'll build your page, ready to sell. <b>Sell products or offer services — WEBI builds your page</b>, with a store, catalog and appointments. No tech skills needed.</p>
   <button class="btn" data-i="startBtn" onclick="go('s-business')">Start — it's free to look</button>
@@ -377,7 +377,7 @@ let prodKind = 'product';
 const I18N = {
 en:{
   docTitle:"WEBI by Kresnia — Prototype", prototype:"PROTOTYPE",
-  greet:"Hello, I'm WEBI 👋", slogan:"You tell it. WEBI builds it.",
+  greet:"Hola, I'm WEBI 👋", slogan:"You tell it. WEBI builds it.",
   welcomeSub:`Tell me about your business and I'll build your page, ready to sell. <b>Sell products or offer services — WEBI builds your page</b>, with a store, catalog and appointments. No tech skills needed.`,
   startBtn:"Start — it's free to look",
   welcomeNote:`Page + store + catalog — and appointments, if you work by appointment — all in one chat.<br>Made for businesses in the United States and Mexico.`,
