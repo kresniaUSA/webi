@@ -152,6 +152,14 @@
   .slot.sel{border-color:var(--bp);background:var(--bp);color:#fff}
   .bkdone{display:none;background:#DCFCE7;border:2px solid var(--ok);border-radius:16px;padding:16px;font-size:16px;line-height:1.55;margin-top:14px}
   .bkdone b{color:#166534}
+  /* ------- welcome bubble ------- */
+  .wb-overlay{position:fixed;inset:0;background:rgba(22,10,46,.62);display:flex;align-items:center;justify-content:center;padding:22px;z-index:90;transition:opacity .3s ease}
+  .wb-overlay.hide{opacity:0;pointer-events:none}
+  .wb-card{background:#fff;border-radius:26px;padding:26px 22px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 0 0 3px var(--neon),0 24px 60px rgba(0,0,0,.35);animation:wbpop .45s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes wbpop{from{opacity:0;transform:scale(.85) translateY(14px)}to{opacity:1;transform:none}}
+  .wb-logo{width:min(190px,60vw);height:auto;display:block;margin:0 auto 4px}
+  .wb-card h2{margin:6px 0 6px;font-size:25px;color:var(--webi-dark)}
+  .wb-phrase{font-size:18px;font-weight:700;color:var(--webi);margin:0 0 18px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -161,6 +169,14 @@
   <div class="demo" data-i="prototype">PROTOTYPE</div>
 </div>
 <div class="langpill" id="langPill"><button type="button" id="lpEn" class="on" onclick="setLang('en')">🇺🇸 EN</button><button type="button" id="lpEs" onclick="setLang('es')">🇲🇽 ES</button></div>
+<div class="wb-overlay" id="wbOverlay" onclick="if(event.target===this)closeBubble()">
+  <div class="wb-card">
+    <img class="wb-logo" src="logo_hola_webi.png" alt="Hola Webi by Kresnia">
+    <h2 data-i="wbTitle">Welcome to Hola Webi</h2>
+    <p class="wb-phrase" data-i="wbPhrase">Your digital pass to expand your business.</p>
+    <button class="btn" data-i="wbBtn" onclick="closeBubble()">Let's go →</button>
+  </div>
+</div>
 <div class="wrap">
 
 <!-- 1 · WELCOME -->
@@ -430,7 +446,8 @@ en:{
   todayWord:"Today", hoursTitle:"Hours & contact",
   hoursText:`🕘 Monday to Saturday · 9:00 a.m. – 8:00 p.m.<br>📍 Your city · Ask about home delivery`,
   siteFoot:"Made with WEBI by Kresnia",
-  yourBusiness:"Your Business"
+  yourBusiness:"Your Business",
+  wbTitle:"Welcome to Hola Webi", wbPhrase:"Your digital pass to expand your business.", wbBtn:"Let's go →"
 },
 es:{
   docTitle:"WEBI by Kresnia — Prototipo", prototype:"PROTOTIPO",
@@ -494,7 +511,8 @@ es:{
   todayWord:"Hoy", hoursTitle:"Horario y contacto",
   hoursText:`🕘 Lunes a sábado · 9:00 a.m. – 8:00 p.m.<br>📍 Tu ciudad · Pregunta por entregas a domicilio`,
   siteFoot:"Hecha con WEBI by Kresnia",
-  yourBusiness:"Tu Negocio"
+  yourBusiness:"Tu Negocio",
+  wbTitle:"Bienvenido a Hola Webi", wbPhrase:"Tu pase digital para expandir tu negocio.", wbBtn:"¡Vamos! →"
 }};
 function t(k){ return (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k; }
 
@@ -581,6 +599,12 @@ const PLANS = [
    es:{name:"WEBI IMPERIO", items:["<b>Todo lo del Negocio</b>, más:","IMPULSA — marketing automático incluido","Pulido Kresnia incluido"]}}
 ];
 
+function closeBubble(){
+  const o = document.getElementById('wbOverlay');
+  if(!o || o.classList.contains('hide')) return;
+  o.classList.add('hide');
+  setTimeout(()=>{ o.style.display='none'; }, 320);
+}
 function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
