@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WEBI by Kresnia — Prototype</title>
+<title>WEBI by Kresnia</title>
 <style>
   :root{
     --webi:#7C00FF; --webi-dark:#B98CFF; --webi-soft:rgba(157,77,255,.22); --webi-pink:#C084FC; --neon:#39FF14;
@@ -181,7 +181,7 @@
 <div class="topbar">
   <img src="logo_webi.jpg" alt="WEBI">
   <div><b>WEBI</b> <span>by Kresnia</span></div>
-  <div class="demo" data-i="prototype">PROTOTYPE</div>
+  
 </div>
 <div class="langpill" id="langPill"><button type="button" id="lpEn" class="on" onclick="setLang('en')">🇺🇸 EN</button><button type="button" id="lpEs" onclick="setLang('es')">🇲🇽 ES</button></div>
 <div class="wb-overlay" id="wbOverlay" onclick="if(event.target===this)closeBubble()">
@@ -387,10 +387,10 @@
   <button class="btn ghost" data-i="panelViewSite" onclick="go('s-site')">View my page as a customer</button>
   <div style="height:10px"></div>
   <button class="btn ghost" data-i="panelRestart" onclick="restart()">↺ Try with another business</button>
-  <p class="note" data-i="panelNote">WEBI by Kresnia prototype — sample data, no real payments.</p>
+  <p class="note" data-i="panelNote">WEBI by Kresnia — sample data, no real payments.</p>
 </section>
 
-<div class="foot" data-ih="footLine">WEBI by Kresnia · "You tell it. WEBI builds it." · Phase 1 Prototype</div>
+<div class="foot" data-ih="footLine">WEBI by Kresnia · "You tell it. WEBI builds it."</div>
 </div>
 
 <script>
@@ -402,7 +402,7 @@ let prodKind = 'product';
 
 const I18N = {
 en:{
-  docTitle:"WEBI by Kresnia — Prototype", prototype:"PROTOTYPE",
+  docTitle:"WEBI by Kresnia", prototype:"",
   greet:"Hola, I'm WEBI 👋", slogan:"You tell it. WEBI builds it.",
   welcomeSub:`Tell me about your business and I'll build your page, ready to sell. <b>Sell products or offer services — WEBI builds your page</b>, with a store, catalog and appointments. No tech skills needed.`,
   startBtn:"Start — it's free to look",
@@ -447,8 +447,8 @@ en:{
   msg1Q:`"What time do you close today?"`, msg1Meta:"WhatsApp · 5 min ago", msg2Q:`"I'd like to order for Saturday"`, msg2Meta:"WhatsApp · 22 min ago",
   stNew:"New", stPrep:"Preparing", stReady:"Ready", stConfirmed:"Confirmed",
   impulsaTitle:"🚀 IMPULSA by Kresnia", impulsaText:"Your business, selling on its own: content for your social media, campaigns and customer reactivation, automatic inside your panel.", impulsaBtn:"Included in the Imperio plan →",
-  panelViewSite:"View my page as a customer", panelRestart:"↺ Try with another business", panelNote:"WEBI by Kresnia prototype — sample data, no real payments.",
-  footLine:`WEBI by Kresnia · "You tell it. WEBI builds it." · Phase 1 Prototype`,
+  panelViewSite:"View my page as a customer", panelRestart:"↺ Try with another business", panelNote:"WEBI by Kresnia — sample data, no real payments.",
+  footLine:`WEBI by Kresnia · "You tell it. WEBI builds it."`,
   alTrade:"Choose your kind of business 👆", alBizName:"Type your business name ✍️", alName:"Type the name ✍️", alPrice:"Type the price 💲",
   alTime:"Pick your appointment time ⏰", alBkName:"Type your name ✍️",
   cfNoLogo:"You haven't picked a logo yet. WEBI can continue without one and you can add it later. Shall we continue?",
@@ -467,7 +467,7 @@ en:{
   wbTitle:"Welcome to Hola Webi", wbPhrase:"Your digital partner to expand your business.", wbBtn:"Let's go →"
 },
 es:{
-  docTitle:"WEBI by Kresnia — Prototipo", prototype:"PROTOTIPO",
+  docTitle:"WEBI by Kresnia", prototype:"",
   greet:"Hola, soy WEBI 👋", slogan:"Cuéntalo. WEBI lo arma.",
   welcomeSub:`Cuéntame de tu negocio y yo armo tu página lista para vender. <b>Vende productos o da servicios — WEBI arma tu página</b>, con tienda, catálogo y citas. Sin saber nada de tecnología.`,
   startBtn:"Empezar — es gratis verla",
@@ -512,8 +512,8 @@ es:{
   msg1Q:`"¿A qué hora cierran hoy?"`, msg1Meta:"WhatsApp · hace 5 min", msg2Q:`"Quiero pedir para el sábado"`, msg2Meta:"WhatsApp · hace 22 min",
   stNew:"Nuevo", stPrep:"En preparación", stReady:"Listo", stConfirmed:"Confirmada",
   impulsaTitle:"🚀 IMPULSA by Kresnia", impulsaText:"Tu negocio, vendiendo solo: contenido para tus redes, campañas y reactivación de clientes, automáticos dentro de tu panel.", impulsaBtn:"Incluido en el plan Imperio →",
-  panelViewSite:"Ver mi página como cliente", panelRestart:"↺ Probar con otro negocio", panelNote:"Prototipo WEBI by Kresnia — datos de ejemplo, sin pagos reales.",
-  footLine:`WEBI by Kresnia · "Cuéntalo. WEBI lo arma." · Prototipo Fase 1`,
+  panelViewSite:"Ver mi página como cliente", panelRestart:"↺ Probar con otro negocio", panelNote:"WEBI by Kresnia — datos de ejemplo, sin pagos reales.",
+  footLine:`WEBI by Kresnia · "Cuéntalo. WEBI lo arma."`,
   alTrade:"Elige el tipo de tu negocio 👆", alBizName:"Escribe el nombre de tu negocio ✍️", alName:"Escribe el nombre ✍️", alPrice:"Escribe el precio 💲",
   alTime:"Elige la hora de tu cita ⏰", alBkName:"Escribe tu nombre ✍️",
   cfNoLogo:"Todavía no elegiste logo. WEBI puede seguir sin uno y lo agregas después. ¿Seguimos?",
