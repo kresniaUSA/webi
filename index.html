@@ -41,7 +41,7 @@
   .btn.small{font-size:15px;padding:12px}
   .back{background:none;border:none;color:var(--muted);font-size:15px;cursor:pointer;padding:6px 0;margin-bottom:6px}
   .hero-logo{width:150px;height:150px;border-radius:36px;object-fit:cover;display:block;margin:14px auto 6px;box-shadow:0 0 0 3px var(--neon),0 12px 30px rgba(76,29,149,.25)}
-  .official-lockup{width:min(280px,84vw);height:auto;aspect-ratio:1500/1454;object-fit:contain;display:block;margin:14px auto 8px;border-radius:24px;box-shadow:0 14px 34px rgba(31,18,53,.28);background:#000}
+  .official-lockup{width:min(280px,84vw);height:auto;aspect-ratio:1500/1454;object-fit:contain;display:block;margin:14px auto 8px;border:0;border-radius:0;box-shadow:none;background:transparent}
   .official-lockup.building{width:min(205px,62vw);margin-top:6px}
   .slogan{text-align:center;color:var(--webi-dark);font-weight:700;font-size:17px;margin:6px 0 2px}
   .center{text-align:center}
@@ -115,19 +115,16 @@
   /* ------- modules ------- */
   .addr-box{background:var(--webi-soft);border:2px dashed var(--webi);border-radius:16px;padding:16px;text-align:center;margin-bottom:14px}
   .addr-box .a{font-size:19px;font-weight:800;color:var(--webi-dark);word-break:break-all}
-  .mod{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #EFEAFB;border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer}
-  .mod.on{border-color:var(--neon);background:#F4FFEF}
-  .mod .tg{width:46px;height:26px;border-radius:99px;background:#D8D2EA;flex:none;position:relative;margin-top:2px}
-  .mod .tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:99px;background:#fff;transition:.2s}
-  .mod.on .tg{background:var(--neon)}
-  .mod.on .tg::after{left:23px}
-  .mod b{font-size:16px;display:block}
-  .mod p{margin:2px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
-  .mod .price{margin-left:auto;text-align:right;font-weight:800;color:var(--webi-dark);white-space:nowrap;font-size:15px}
-  .mod .price small{display:block;color:var(--muted);font-weight:600}
-  .total{background:linear-gradient(120deg,var(--webi-dark),var(--webi));color:#fff;border-radius:18px;padding:18px;text-align:center;margin:14px 0}
-  .total .big{font-size:30px;font-weight:800}
-  .total small{opacity:.85}
+  .plan-banner{background:linear-gradient(120deg,var(--webi-dark),var(--webi));color:#fff;border-radius:16px;padding:14px 16px;text-align:center;font-size:16px;font-weight:700;line-height:1.45;margin-bottom:18px}
+  .plan{border:2px solid #EFEAFB;background:#fff;border-radius:18px;padding:18px 16px 14px;margin-bottom:14px;cursor:pointer;position:relative}
+  .plan.rec{border-color:var(--webi)}
+  .plan.sel{border-color:var(--neon);background:#F4FFEF;box-shadow:0 10px 24px rgba(57,255,20,.28)}
+  .plan .pbadge{position:absolute;top:-11px;right:14px;background:var(--neon);color:#160A2E;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.5px;box-shadow:0 4px 10px rgba(57,255,20,.4)}
+  .plan .pname{font-size:18px;font-weight:800;color:var(--webi-dark);letter-spacing:.3px}
+  .plan .pprice{font-size:26px;font-weight:800;margin:3px 0 9px}
+  .plan .pprice small{font-size:14px;color:var(--muted);font-weight:600}
+  .plan ul{margin:0;padding-left:19px;color:var(--muted);font-size:14px;line-height:1.6}
+  .plan ul b{color:var(--ink)}
   .base-row{display:flex;justify-content:space-between;background:#fff;border-radius:14px;padding:12px 14px;font-weight:700;margin-bottom:10px;border:2px solid #EFEAFB}
   /* ------- panel ------- */
   .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
@@ -306,39 +303,33 @@
   <h2 class="center" data-i="siteTitle">🎉 Your page is live!</h2>
   <p class="sub center" data-i="siteSub">This is how your customers see it. Take a look:</p>
   <div class="site" id="genSite"></div>
-  <button class="btn" data-i="siteNext" onclick="go('s-modules')">I love it — continue →</button>
+  <button class="btn" data-i="siteNext" onclick="go('s-plans')">I love it — continue →</button>
   <div style="height:10px"></div>
   <button class="btn ghost" data-i="siteChange" onclick="go('s-colors')">Change something (colors)</button>
   <p class="note" data-ih="siteNote">Want a human to make it even better?<br>The Kresnia team can help with the <b>Kresnia Polish</b> module (next screen).</p>
 </section>
 
-<!-- 7 · ADDRESS + MODULES -->
-<section class="screen" id="s-modules">
+<!-- 7 · ADDRESS + PLANS -->
+<section class="screen" id="s-plans">
   <button class="back" data-i="back" onclick="go('s-site')">← Back</button>
-  <h2 data-i="modTitle">Your address and your features</h2>
-  <p class="sub" data-i="modSub">Your page already lives here, included in your base plan:</p>
+  <h2 data-i="planTitle">Your address and your plan</h2>
+  <p class="sub" data-i="planSub">Your page already lives here — this address is included in every plan:</p>
   <div class="addr-box">
     <div style="font-size:13px;color:var(--muted)" data-i="addrFreeLabel">YOUR FREE ADDRESS</div>
     <div class="a" id="addrBox">yourbusiness.holawebi.com</div>
     <div style="font-size:13px;color:var(--muted);margin-top:4px" data-i="addrNote">Share it on WhatsApp and post it at your shop with your QR code.</div>
   </div>
-  <div class="base-row"><span data-i="baseName">Base plan "My WEBI page"</span><span>$19 USD <small style="color:var(--muted)">/ $380 MXN</small></span></div>
-  <p class="sub" style="margin-bottom:10px" data-i="modIntro">Add only what you need. Each feature adds to your monthly plan — you decide:</p>
-  <div id="modList"></div>
-  <div class="total">
-    <div><small data-i="totalPerMonth">YOUR MONTHLY TOTAL</small></div>
-    <div class="big" id="totalUsd">$19 USD</div>
-    <div id="totalMxn">≈ $380 MXN</div>
-    <small data-i="totalNote">Proposed prototype prices · hosting included · no surprises</small>
-  </div>
-  <button class="btn" data-i="modNext" onclick="go('s-panel')">See my panel →</button>
+  <div class="plan-banner" data-ih="planBanner">Three plans, one clear price each — everything included, in writing. <b>No games.</b></div>
+  <div id="planList"></div>
+  <button class="btn" data-i="planNext" onclick="go('s-panel')">See my panel →</button>
 </section>
 
 <!-- 8 · PANEL -->
 <section class="screen" id="s-panel">
-  <button class="back" data-i="back" onclick="go('s-modules')">← Back</button>
+  <button class="back" data-i="back" onclick="go('s-plans')">← Back</button>
   <h2 id="panelTitle">Your panel</h2>
   <p class="sub" data-i="panelSub">Running your business is this simple. Everything updates on your page automatically.</p>
+  <div class="base-row"><span data-i="panelPlanLabel">Your plan</span><span id="panelPlan">WEBI BUSINESS</span></div>
   <div class="stats">
     <div class="stat"><div class="n">3</div><div class="l" data-i="statOrders">Orders today</div></div>
     <div class="stat"><div class="n">12</div><div class="l" data-i="statMsgs">WhatsApp messages</div></div>
@@ -359,7 +350,7 @@
   <div class="impulsa">
     <b data-i="impulsaTitle">🚀 IMPULSA by Kresnia</b>
     <p data-i="impulsaText">Your business, selling on its own: content for your social media, campaigns and customer reactivation, automatic inside your panel.</p>
-    <button class="btn small" style="background:#A855F7;box-shadow:none" data-i="impulsaBtn" onclick="go('s-modules')">Turn it on in Modules</button>
+    <button class="btn small" style="background:#A855F7;box-shadow:none" data-i="impulsaBtn" onclick="go('s-plans')">Included in the Imperio plan →</button>
   </div>
   <div style="height:14px"></div>
   <button class="btn ghost" data-i="panelViewSite" onclick="go('s-site')">View my page as a customer</button>
@@ -372,7 +363,7 @@
 </div>
 
 <script>
-const S = { lang:'en', trade:null, name:"", sell:"", logoType:null, logoSvg:-1, logoData:null, palette:0, carIdx:0, products:[], book:false, booking:null, bookTime:null };
+const S = { lang:'en', trade:null, name:"", sell:"", logoType:null, logoSvg:-1, logoData:null, palette:0, carIdx:0, products:[], book:false, booking:null, bookTime:null, plan:1 };
 let prodPhoto = null;
 let prodKind = 'product';
 
@@ -412,17 +403,17 @@ en:{
   bstep4:"Connecting your WhatsApp button", bstep5:"Writing your intro", bstep6:"Publishing your web address",
   siteTitle:"🎉 Your page is live!", siteSub:"This is how your customers see it. Take a look:",
   siteNext:"I love it — continue →", siteChange:"Change something (colors)",
-  siteNote:`Want a human to make it even better?<br>The Kresnia team can help with the <b>Kresnia Polish</b> module (next screen).`,
-  modTitle:"Your address and your features", modSub:"Your page already lives here, included in your base plan:",
+  siteNote:`Want a human to make it even better?<br>The <b>Kresnia Polish</b> is included in the <b>Imperio plan</b> (next screen).`,
+  planTitle:"Your address and your plan", planSub:"Your page already lives here — this address is included in every plan:",
   addrFreeLabel:"YOUR FREE ADDRESS", addrNote:"Share it on WhatsApp and post it at your shop with your QR code.",
-  baseName:`Base plan "My WEBI page"`, modIntro:"Add only what you need. Each feature adds to your monthly plan — you decide:",
-  totalPerMonth:"YOUR MONTHLY TOTAL", totalNote:"Proposed prototype prices · hosting included · no surprises", modNext:"See my panel →",
+  planBanner:`Three plans, one clear price each — everything included, in writing. <b>No games.</b>`,
+  planPerMonth:"/ month", planPopular:"⭐ MOST POPULAR", planNext:"See my panel →", panelPlanLabel:"Your plan",
   panelSub:"Running your business is this simple. Everything updates on your page automatically.",
   statOrders:"Orders today", statMsgs:"WhatsApp messages", statSales:"Today's sales",
   apptsTitle:"📅 Today's appointments", ordersTitle:"Recent orders", msgsTitle:"Recent messages",
   msg1Q:`"What time do you close today?"`, msg1Meta:"WhatsApp · 5 min ago", msg2Q:`"I'd like to order for Saturday"`, msg2Meta:"WhatsApp · 22 min ago",
   stNew:"New", stPrep:"Preparing", stReady:"Ready", stConfirmed:"Confirmed",
-  impulsaTitle:"🚀 IMPULSA by Kresnia", impulsaText:"Your business, selling on its own: content for your social media, campaigns and customer reactivation, automatic inside your panel.", impulsaBtn:"Turn it on in Modules",
+  impulsaTitle:"🚀 IMPULSA by Kresnia", impulsaText:"Your business, selling on its own: content for your social media, campaigns and customer reactivation, automatic inside your panel.", impulsaBtn:"Included in the Imperio plan →",
   panelViewSite:"View my page as a customer", panelRestart:"↺ Try with another business", panelNote:"WEBI by Kresnia prototype — sample data, no real payments.",
   footLine:`WEBI by Kresnia · "You tell it. WEBI builds it." · Phase 1 Prototype`,
   alTrade:"Choose your kind of business 👆", alBizName:"Type your business name ✍️", alName:"Type the name ✍️", alPrice:"Type the price 💲",
@@ -476,17 +467,17 @@ es:{
   bstep4:"Conectando tu botón de WhatsApp", bstep5:"Escribiendo tu presentación", bstep6:"Publicando tu dirección web",
   siteTitle:"🎉 ¡Tu página está viva!", siteSub:"Así la ven tus clientes. Revísala:",
   siteNext:"Me encanta — seguir →", siteChange:"Cambiar algo (colores)",
-  siteNote:`¿Quieres que un humano la deje todavía mejor?<br>El equipo Kresnia te ayuda con el módulo <b>Pulido Kresnia</b> (siguiente pantalla).`,
-  modTitle:"Tu dirección y tus funciones", modSub:"Tu página ya vive aquí, incluida en tu plan base:",
+  siteNote:`¿Quieres que un humano la deje todavía mejor?<br>El <b>Pulido Kresnia</b> va incluido en el <b>plan Imperio</b> (siguiente pantalla).`,
+  planTitle:"Tu dirección y tu plan", planSub:"Tu página ya vive aquí — esta dirección va incluida en todos los planes:",
   addrFreeLabel:"TU DIRECCIÓN GRATIS", addrNote:"Compártela por WhatsApp y pégala en tu local con tu código QR.",
-  baseName:`Plan base "Mi página WEBI"`, modIntro:"Agrega solo lo que necesites. Cada función suma a tu mensualidad — tú decides:",
-  totalPerMonth:"TU TOTAL AL MES", totalNote:"Precios propuestos del prototipo · hosting incluido · sin sorpresas", modNext:"Ver mi panel →",
+  planBanner:`Tres planes, un precio claro cada uno, todo incluido por escrito. <b>Sin juegos.</b>`,
+  planPerMonth:"al mes", planPopular:"⭐ EL FAVORITO", planNext:"Ver mi panel →", panelPlanLabel:"Tu plan",
   panelSub:"Así de simple es manejar tu negocio. Todo se actualiza solo en tu página.",
   statOrders:"Pedidos hoy", statMsgs:"Mensajes WhatsApp", statSales:"Ventas de hoy",
   apptsTitle:"📅 Citas de hoy", ordersTitle:"Pedidos recientes", msgsTitle:"Mensajes recientes",
   msg1Q:`"¿A qué hora cierran hoy?"`, msg1Meta:"WhatsApp · hace 5 min", msg2Q:`"Quiero pedir para el sábado"`, msg2Meta:"WhatsApp · hace 22 min",
   stNew:"Nuevo", stPrep:"En preparación", stReady:"Listo", stConfirmed:"Confirmada",
-  impulsaTitle:"🚀 IMPULSA by Kresnia", impulsaText:"Tu negocio, vendiendo solo: contenido para tus redes, campañas y reactivación de clientes, automáticos dentro de tu panel.", impulsaBtn:"Actívalo en Módulos",
+  impulsaTitle:"🚀 IMPULSA by Kresnia", impulsaText:"Tu negocio, vendiendo solo: contenido para tus redes, campañas y reactivación de clientes, automáticos dentro de tu panel.", impulsaBtn:"Incluido en el plan Imperio →",
   panelViewSite:"Ver mi página como cliente", panelRestart:"↺ Probar con otro negocio", panelNote:"Prototipo WEBI by Kresnia — datos de ejemplo, sin pagos reales.",
   footLine:`WEBI by Kresnia · "Cuéntalo. WEBI lo arma." · Prototipo Fase 1`,
   alTrade:"Elige el tipo de tu negocio 👆", alBizName:"Escribe el nombre de tu negocio ✍️", alName:"Escribe el nombre ✍️", alPrice:"Escribe el precio 💲",
@@ -527,11 +518,11 @@ function applyLang(){
   renderLogoOpts();
   renderMyProds();
   renderPalettes();
-  renderModules();
+  renderPlans();
   const active = document.querySelector('.screen.active');
   if(active && active.id === 's-site') buildSite();
   if(active && active.id === 's-panel') buildPanel();
-  if(active && active.id === 's-modules') document.getElementById('addrBox').textContent = slug() + ".holawebi.com";
+  if(active && active.id === 's-plans') document.getElementById('addrBox').textContent = slug() + ".holawebi.com";
 }
 
 const CATALOGS = {
@@ -578,23 +569,24 @@ const PALETTES = [
   {en:"Elegant Black", es:"Negro elegante", p:"#1F2937", p2:"#030712", ph:"#E5E7EB"}
 ];
 
-const MODULES = [
-  {usd:5, mxn:100, en:["Your own domain","Connect your own domain (yourbusiness.com) with guided help from Kresnia."], es:["Dominio propio","Conecta tu propio dominio (tunegocio.com) con ayuda guiada de Kresnia."]},
-  {usd:7, mxn:140, langMod:true, en:["Spanish language","Your whole page and catalog in Spanish too."], es:["Idioma inglés","Toda tu página y tu catálogo también en inglés."]},
-  {usd:9, mxn:180, en:["WhatsApp Pro","Tidy WhatsApp orders, automatic confirmations and reminders for your customers."], es:["WhatsApp Pro","Pedidos ordenados por WhatsApp, confirmaciones y recordatorios automáticos a tus clientes."]},
-  {usd:9, mxn:180, en:["Advanced payments","Charge by card right on your page — and in Mexico, OXXO and SPEI too."], es:["Pagos avanzados","Cobra con tarjeta en tu página, y en México también OXXO y SPEI."]},
-  {usd:7, mxn:140, en:["Bookings & appointments","Your customers book their own appointment from your page, no calls."], es:["Reservas y citas","Tus clientes apartan su cita solos desde tu página, sin llamadas."]},
-  {usd:29, mxn:580, en:["IMPULSA","Automatic marketing: content, campaigns and customer reactivation. Your business, selling on its own."], es:["IMPULSA","Marketing automático: contenido, campañas y reactivación de clientes. Tu negocio, vendiendo solo."]},
-  {usd:15, mxn:300, en:["Kresnia Polish","The Kresnia team makes your page look amazing: design, copy and photos on request."], es:["Pulido Kresnia","El equipo Kresnia deja tu página chingona: diseño, textos y fotos a petición."]}
+const PLANS = [
+  {usd:19, mxn:380,
+   en:{name:"WEBI ESSENTIAL", items:["Page + store + catalog","Products and services","Card payments + Apple Pay + Google Pay included","English and Spanish included","Address yourbusiness.holawebi.com","Hosting included"]},
+   es:{name:"WEBI ESENCIAL", items:["Página + tienda + catálogo","Productos y servicios","Pagos con tarjeta + Apple Pay + Google Pay incluidos","Inglés y español incluidos","Dirección tunegocio.holawebi.com","Hosting incluido"]}},
+  {usd:39, mxn:780, rec:true,
+   en:{name:"WEBI BUSINESS", items:["<b>Everything in Essential</b>, plus:","Your own domain included","Appointments & booking","WhatsApp Pro","Mexico payments: OXXO & SPEI"]},
+   es:{name:"WEBI NEGOCIO", items:["<b>Todo lo del Esencial</b>, más:","Dominio propio incluido","Citas y booking","WhatsApp Pro","Pagos México: OXXO y SPEI"]}},
+  {usd:69, mxn:1380,
+   en:{name:"WEBI EMPIRE", items:["<b>Everything in Business</b>, plus:","IMPULSA — automatic marketing included","Kresnia Polish included"]},
+   es:{name:"WEBI IMPERIO", items:["<b>Todo lo del Negocio</b>, más:","IMPULSA — marketing automático incluido","Pulido Kresnia incluido"]}}
 ];
-const modOn = MODULES.map(()=>false);
 
 function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({top:0});
   if(id==='s-site') buildSite();
-  if(id==='s-modules') document.getElementById('addrBox').textContent = slug() + ".holawebi.com";
+  if(id==='s-plans') document.getElementById('addrBox').textContent = slug() + ".holawebi.com";
   if(id==='s-panel') buildPanel();
 }
 function pickTrade(el){
@@ -860,23 +852,21 @@ function carMove(d){
   document.getElementById('carTrack').style.transform = `translateX(-${S.carIdx*100}%)`;
   document.querySelectorAll('#carDots i').forEach((el,i)=> el.classList.toggle('on', i===S.carIdx));
 }
-function renderModules(){
-  const box = document.getElementById('modList'); box.innerHTML="";
-  MODULES.forEach((m,i)=>{
-    const nm = m[S.lang];
+function renderPlans(){
+  const box = document.getElementById('planList'); if(!box) return; box.innerHTML="";
+  PLANS.forEach((pl,i)=>{
+    const nm = pl[S.lang];
     const d = document.createElement('div');
-    d.className = 'mod' + (modOn[i]?' on':'');
-    d.innerHTML = `<div class="tg"></div><div><b>${nm[0]}</b><p>${nm[1]}</p></div><div class="price">+$${m.usd} USD<small>$${m.mxn} MXN</small></div>`;
-    d.onclick = ()=>{ modOn[i]=!modOn[i]; renderModules(); };
+    d.className = 'plan' + (pl.rec?' rec':'') + (S.plan===i?' sel':'');
+    d.innerHTML = `${pl.rec ? `<div class="pbadge">${t('planPopular')}</div>` : ""}<div class="pname">${nm.name}</div><div class="pprice">$${pl.usd} USD <small>· $${pl.mxn.toLocaleString('en-US')} MXN ${t('planPerMonth')}</small></div><ul>${nm.items.map(it=>`<li>${it}</li>`).join('')}</ul>`;
+    d.onclick = ()=>{ S.plan=i; renderPlans(); };
     box.appendChild(d);
   });
-  const u = 19 + MODULES.reduce((a,m,i)=> a + (modOn[i]? m.usd:0), 0);
-  const x = 380 + MODULES.reduce((a,m,i)=> a + (modOn[i]? m.mxn:0), 0);
-  document.getElementById('totalUsd').textContent = "$" + u + " USD";
-  document.getElementById('totalMxn').textContent = "≈ $" + x.toLocaleString(S.lang==='en' ? 'en-US' : 'es-MX') + " MXN";
 }
 function buildPanel(){
   document.getElementById('panelTitle').textContent = S.lang==='en' ? bizName() + " — your panel" : "Panel de " + bizName();
+  const pl = PLANS[S.plan];
+  document.getElementById('panelPlan').textContent = pl[S.lang].name + " — $" + pl.usd + " USD / $" + pl.mxn.toLocaleString('en-US') + " MXN";
   const c = cat();
   let picks;
   if(S.products.length){
@@ -909,6 +899,7 @@ function restart(){
   document.querySelectorAll('.trade').forEach(t=>t.classList.remove('sel'));
   document.getElementById('upPreview').style.display='none';
   S.products=[]; prodPhoto=null;
+  S.plan=1; renderPlans();
   S.book=false; S.booking=null; S.bookTime=null; setBook(false);
   prodKind='product'; setProdKind('product');
   ['prodName','prodPrice','prodDesc','prodFile','prodDur'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
@@ -919,15 +910,17 @@ function restart(){
 applyLang();
 // Demo deep-links for verification: index.html#demo/<screen>
 (function(){
-  const m = location.hash.match(/^#demo\/(\w+)/);
+  const m = location.hash.match(/^#demo\/([\w-]+)/);
   if(!m) return;
+  const esDemo = m[1].endsWith('-es');
+  const target = 's-' + (esDemo ? m[1].slice(0,-3) : m[1]);
   S.trade='restaurante'; S.name='Taquería La Catrina'; S.sell='Tacos, quesadillas y aguas frescas';
   document.getElementById('bizName').value=S.name; document.getElementById('bizSell').value=S.sell;
   document.querySelector('[data-trade="restaurante"]').classList.add('sel');
   S.logoType='gen'; S.logoSvg=0; renderLogoOpts(); renderPalettes();
-  const target = 's-'+m[1];
+  if(esDemo) setLang('es');
   if(target==='s-building'){ toBuilding(); return; }
-  if(target==='s-modules'){ modOn[0]=true; modOn[3]=true; renderModules(); }
+  if(target==='s-plans'){ S.plan=2; renderPlans(); }
   if(document.getElementById(target)) go(target);
 })();
 </script>
